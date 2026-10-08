@@ -87,6 +87,11 @@ upstream.
    (`RectangleNode<T, Point>`) the tree is built on unboxed `Rectangle` values — the same seeds, comparisons, unions
    and areas in the same order — instead of through `IRectangle<Point>`, which boxed a new rectangle for every union.
    Same tree, node for node. The bundler's triangulation tree on the whole CodeCompass project: ≈ 175 → 55 ms.
+14. **Network simplex layering: edges walked by index** (`Layout/Layered/Layering/NetworkSimplex.cs`;
+   `Core/GraphAlgorithms/BasicGraphOnEdges.cs`: `OutEdgeArray`/`InEdgeArray`): the subtree walk, cut and layer
+   updates ran `foreach` over each vertex's edge arrays through `IList`, allocating an enumerator per vertex visit,
+   once per simplex iteration. They now index the arrays — same edges, same order (out-edges, then in-edges).
+   Layered layout of the 107-event graph ≈ 25–30 % faster; 47 MB less allocated per layout.
 
 "Microsoft" is a trademark of Microsoft Corporation. This fork is not
 endorsed by, affiliated with, or supported by Microsoft.

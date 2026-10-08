@@ -120,9 +120,19 @@ namespace VoidCat.Agl.Layout.Layered {
         }
 
         bool AllLowCutsHaveBeenDone(int v) {
-            foreach (NetworkEdge ie in IncidentEdges(v))
+            // VoidCat fork: IncidentEdges(v) — out-edges, then in-edges — by index.
+            var outs = this.graph.OutEdgeArray(v);
+            for (int k = 0; k < outs.Length; k++) {
+                var ie = (NetworkEdge)outs[k];
                 if (ie.inTree && ie.Cut == NetworkEdge.Infinity && ie != parent[v])
                     return false;
+            }
+            var ins = this.graph.InEdgeArray(v);
+            for (int k = 0; k < ins.Length; k++) {
+                var ie = (NetworkEdge)ins[k];
+                if (ie.inTree && ie.Cut == NetworkEdge.Infinity && ie != parent[v])
+                    return false;
+            }
             return true;
         }
 
@@ -219,13 +229,18 @@ namespace VoidCat.Agl.Layout.Layered {
         /// <returns></returns>
         int EdgeContribution(NetworkEdge e, int w) {
             int ret = e.Cut - e.Weight;
-            foreach (NetworkEdge ie in IncidentEdges(w)) {
-                if (ie.inTree == false) {
-                    int sign = EdgeSourceTargetVal(ie, e);
-                    if (sign == -1)
-                        ret += ie.Weight;
-                    else if (sign == 1)
-                        ret -= ie.Weight;
+            // VoidCat fork: IncidentEdges(w) — out-edges, then in-edges — by index.
+            for (int pass = 0; pass < 2; pass++) {
+                var arr = pass == 0 ? this.graph.OutEdgeArray(w) : this.graph.InEdgeArray(w);
+                for (int k = 0; k < arr.Length; k++) {
+                    var ie = (NetworkEdge)arr[k];
+                    if (ie.inTree == false) {
+                        int sign = EdgeSourceTargetVal(ie, e);
+                        if (sign == -1)
+                            ret += ie.Weight;
+                        else if (sign == 1)
+                            ret -= ie.Weight;
+                    }
                 }
             }
             return ret;
@@ -286,19 +301,25 @@ namespace VoidCat.Agl.Layout.Layered {
         /// </summary>
         /// <param name="curLim">the root of the subtree</param>
         /// <param name="v">the low[v]</param>
-        private void InitLowLimParentAndLeavesOnSubtree(int curLim, int v) {
-            Stack<StackStruct> stack = new Stack<StackStruct>();
-            IEnumerator outEnum = this.graph.OutEdges(v).GetEnumerator();
-            IEnumerator inEnum = this.graph.InEdges(v).GetEnumerator();
+        // VoidCat fork: a DFS frame — a vertex and how far its out- and in-edges have been walked. Replaces the two
+        // array enumerators per vertex the walk below allocated (it runs once per simplex iteration).
+        struct DfsFrame {
+            internal readonly int V, Out, In;
+            internal DfsFrame(int v, int outPos, int inPos) { V = v; Out = outPos; In = inPos; }
+        }
 
-            stack.Push(new StackStruct(v, outEnum, inEnum));//vroot is 0 here
+        private void InitLowLimParentAndLeavesOnSubtree(int curLim, int v) {
+            // VoidCat fork: the same walk with edge positions instead of enumerators — same edges, same order.
+            Stack<DfsFrame> stack = new Stack<DfsFrame>();
+            stack.Push(new DfsFrame(v, 0, 0));//vroot is 0 here
             low[v] = curLim;
 
             while (stack.Count > 0) {
-                StackStruct ss = stack.Pop();
-                v = ss.v;
-                outEnum = ss.outEnum;
-                inEnum = ss.inEnum;
+                DfsFrame ss = stack.Pop();
+                v = ss.V;
+                int o = ss.Out, i = ss.In;
+                var outs = this.graph.OutEdgeArray(v);
+                var ins = this.graph.InEdgeArray(v);
 
                 //for sure we will have a descendant with the lowest number curLim since curLim may only grow 
                 //from the current value
@@ -307,28 +328,32 @@ namespace VoidCat.Agl.Layout.Layered {
                 bool done;
                 do {
                     done = true;
-                    while (outEnum.MoveNext()) {
-                        NetworkEdge e = outEnum.Current as NetworkEdge;
+                    while (o < outs.Length) {
+                        NetworkEdge e = outs[o++] as NetworkEdge;
                         if (!e.inTree || low[e.Target] > 0)
                             continue;
-                        stack.Push(new StackStruct(v, outEnum, inEnum));
+                        stack.Push(new DfsFrame(v, o, i));
                         v = e.Target;
                         parent[v] = e;
                         low[v] = curLim;
-                        outEnum = this.graph.OutEdges(v).GetEnumerator();
-                        inEnum = this.graph.InEdges(v).GetEnumerator();
+                        outs = this.graph.OutEdgeArray(v);
+                        ins = this.graph.InEdgeArray(v);
+                        o = 0;
+                        i = 0;
                     }
-                    while (inEnum.MoveNext()) {
-                        NetworkEdge e = inEnum.Current as NetworkEdge;
+                    while (i < ins.Length) {
+                        NetworkEdge e = ins[i++] as NetworkEdge;
                         if (!e.inTree || low[e.Source] > 0) {
                             continue;
                         }
-                        stack.Push(new StackStruct(v, outEnum, inEnum));
+                        stack.Push(new DfsFrame(v, o, i));
                         v = e.Source;
                         low[v] = curLim;
                         parent[v] = e;
-                        outEnum = this.graph.OutEdges(v).GetEnumerator();
-                        inEnum = this.graph.InEdges(v).GetEnumerator();
+                        outs = this.graph.OutEdgeArray(v);
+                        ins = this.graph.InEdgeArray(v);
+                        o = 0;
+                        i = 0;
                         done = false;
                         break;
                     }
@@ -574,13 +599,18 @@ namespace VoidCat.Agl.Layout.Layered {
 
             while (front.Count > 0) {
                 int u = front.Pop();
-                foreach (NetworkEdge oe in this.graph.OutEdges(u)) {
+                // VoidCat fork: by index — same edges, same order.
+                var outs = this.graph.OutEdgeArray(u);
+                for (int k = 0; k < outs.Length; k++) {
+                    var oe = (NetworkEdge)outs[k];
                     if (oe.inTree && layers[oe.Target] == NetworkEdge.Infinity) {
                         layers[oe.Target] = layers[u] - oe.Separation;
                         front.Push(oe.Target);
                     }
                 }
-                foreach (NetworkEdge ie in this.graph.InEdges(u)) {
+                var ins = this.graph.InEdgeArray(u);
+                for (int k = 0; k < ins.Length; k++) {
+                    var ie = (NetworkEdge)ins[k];
                     if (ie.inTree && layers[ie.Source] == NetworkEdge.Infinity) {
                         layers[ie.Source] = layers[u] + ie.Separation;
                         front.Push(ie.Source);
@@ -622,18 +652,23 @@ namespace VoidCat.Agl.Layout.Layered {
                     if (cutEdge.Cut != NetworkEdge.Infinity)
                         continue; //the value of this cut has not been changed
                     int cut = 0;
-                    foreach (NetworkEdge ce in IncidentEdges(w)) {
-                        if (ce.inTree == false) {
-                            cut += EdgeSourceTargetVal(ce, cutEdge) * ce.Weight;
-                        }
-                        else { //e0 is a tree edge
-                            if (ce == cutEdge) {
-                                cut += ce.Weight;
+                    // VoidCat fork: IncidentEdges(w) — out-edges, then in-edges — by index.
+                    for (int pass = 0; pass < 2; pass++) {
+                        var arr = pass == 0 ? this.graph.OutEdgeArray(w) : this.graph.InEdgeArray(w);
+                        for (int k = 0; k < arr.Length; k++) {
+                            var ce = (NetworkEdge)arr[k];
+                            if (ce.inTree == false) {
+                                cut += EdgeSourceTargetVal(ce, cutEdge) * ce.Weight;
                             }
-                            else {
-                                int impact = cutEdge.Source == ce.Target || cutEdge.Target == ce.Source ? 1 : -1;
-                                int edgeContribution = EdgeContribution(ce, w);
-                                cut += edgeContribution * impact;
+                            else { //e0 is a tree edge
+                                if (ce == cutEdge) {
+                                    cut += ce.Weight;
+                                }
+                                else {
+                                    int impact = cutEdge.Source == ce.Target || cutEdge.Target == ce.Source ? 1 : -1;
+                                    int edgeContribution = EdgeContribution(ce, w);
+                                    cut += edgeContribution * impact;
+                                }
                             }
                         }
                     }

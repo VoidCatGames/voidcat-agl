@@ -98,6 +98,16 @@ namespace VoidCat.Agl.Core.GraphAlgorithms {
             return outEdges[vertex];
         }
 
+        // VoidCat fork: the edge arrays themselves, so hot loops can index them — foreach over the IList returned
+        // above allocates an array enumerator per vertex visit (NetworkSimplex). Same edges, same order.
+        internal TEdge[] OutEdgeArray(int vertex) {
+            return outEdges[vertex];
+        }
+
+        internal TEdge[] InEdgeArray(int vertex) {
+            return inEdges[vertex];
+        }
+
         internal IList<TEdge> SelfEdges(int vertex) {
             return selfEdges[vertex];
         }
