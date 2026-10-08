@@ -1,0 +1,358 @@
+NODE	EG.Pos.OnZoneBlendChanged.event	96	61.136	-
+NODE	EG.Pos.OnStingerRequested.event	96	61.136	-
+NODE	EG.Pos.OnMixSnapshotChanged.event	96	64	-
+NODE	EG.Pos.OnTickElapsed.event	96	53.876	-
+NODE	EG.Pos.OnDamageDealt.event	96	53.876	-
+NODE	EG.Pos.OnHitResolved.event	96	53.876	-
+NODE	EG.Pos.OnHealthChanged.event	96	56.78	-
+NODE	EG.Pos.OnThreatChanged.event	96	56.78	-
+NODE	EG.Pos.OnAggroShifted.event	96	55.328	-
+NODE	EG.Pos.OnWaveEscalated.event	96	56.78	-
+NODE	EG.Pos.OnCurrencyChanged.event	96	59.684	-
+NODE	EG.Pos.OnBalanceZeroed.event	96	56.78	-
+NODE	EG.Pos.OnPriceTierChanged.event	96	61.136	-
+NODE	EG.Pos.OnPurchaseConfirmed.event	96	62.588	-
+NODE	EG.Pos.OnStockReplenished.event	96	61.136	-
+NODE	EG.Pos.OnRouteScheduled.event	96	58.232	-
+NODE	EG.Pos.OnDealFlagged.event	96	53.876	-
+NODE	EG.Pos.OnTickerRolled.event	96	55.328	-
+NODE	EG.Pos.OnBankruptcy.event	96	52.424	-
+NODE	EG.Pos.OnLayoutDirty.event	96	53.876	-
+NODE	EG.Pos.OnThemeChanged.event	96	55.328	-
+NODE	EG.Pos.OnHudInvalidated.event	96	58.232	-
+NODE	EG.Pos.OnHudRelayouted.event	96	56.78	-
+NODE	EG.Pos.OnPeerHeartbeat.event	96	56.78	-
+NODE	EG.Pos.OnStateDiverged.event	96	56.78	-
+NODE	EG.Pos.OnCacheDirty.event	96	52.424	-
+NODE	EG.Pos.OnMoveInput.event	96	50.972	-
+NODE	EG.Pos.OnLookInput.event	96	50.972	-
+NODE	EG.Pos.OnFireInput.event	96	50.972	-
+NODE	EG.Pos.OnAltFireInput.event	96	55.328	-
+NODE	EG.Pos.OnSplashDone.event	96	52.424	-
+NODE	EG.Pos.OnTitleShown.event	96	52.424	-
+NODE	EG.Pos.OnNeverRaised.event	96	53.876	-
+NODE	EG.Pos.OnNeverHeard.event	96	52.424	-
+NODE	EG.Pos.OnObjectiveDone.event	96	56.78	-
+NODE	EG.Pos.OnMilestoneHit.event	96	55.328	-
+NODE	EG.Pos.OnRewardGranted.event	96	56.78	-
+NODE	EG.Pos.OnRunStarted.event	96	52.424	-
+NODE	EG.Pos.OnSeedReady.event	96	50.972	-
+NODE	EG.Pos.OnBiomeReady.event	96	52.424	-
+NODE	EG.Pos.OnWorldReady.event	96	52.424	-
+NODE	EG.Pos.OnTelemetryBatched.event	96	61.136	-
+NODE	EG.Pos.OnTelemetryDropped.event	96	61.136	-
+NODE	EG.Pos.OnSessionSummarised.event	96	62.588	-
+NODE	EG.Pos.OnCrashBreadcrumb.event	96	59.684	-
+NODE	EG.Pos.classnode.ReverbZoneTracker	221.5	70	-
+NODE	EG.Pos.classnode.MusicDirector	245.7	70	-
+NODE	EG.Pos.classnode.AudioMixerBridge	306.2	70	-
+NODE	EG.Pos.classnode.GameClock	110	50	-
+NODE	EG.Pos.classnode.DamageDealer	114.55	50	-
+NODE	EG.Pos.classnode.CombatResolver	245.7	50	-
+NODE	EG.Pos.classnode.HealthSystem	245.7	50	-
+NODE	EG.Pos.classnode.ThreatTable	269.900024	70	-
+NODE	EG.Pos.classnode.AiDirector	269.900024	50	-
+NODE	EG.Pos.classnode.EnemySpawner	257.8	50	-
+NODE	EG.Pos.classnode.WalletService	144.8	210	-
+NODE	EG.Pos.classnode.PriceOracle	110	50	-
+NODE	EG.Pos.classnode.ShopWindow	306.2	70	-
+NODE	EG.Pos.classnode.VendorRestock	318.300018	70	-
+NODE	EG.Pos.classnode.CaravanPlanner	306.2	50	-
+NODE	EG.Pos.classnode.TradeAdvisor	306.2	50	-
+NODE	EG.Pos.classnode.PriceTicker	294.1	50	-
+NODE	EG.Pos.classnode.GameOverWatch	245.7	50	-
+NODE	EG.Pos.classnode.HudLayoutWatcher	137.6	50	-
+NODE	EG.Pos.classnode.HudThemeService	131	50	-
+NODE	EG.Pos.classnode.HudRoot	257.8	130	-
+NODE	EG.Pos.classnode.PeerLink	110	50	-
+NODE	EG.Pos.classnode.SyncAgent	269.900024	70	-
+NODE	EG.Pos.classnode.CacheIndex	294.1	50	-
+NODE	EG.Pos.classnode.InputRouter	114.55	110	-
+NODE	EG.Pos.classnode.SplashSequencer	131	50	-
+NODE	EG.Pos.classnode.TitleMenu	233.6	50	-
+NODE	EG.Pos.classnode.LegacyBridge	111.200005	50	-
+NODE	EG.Pos.classnode.QuestLog	269.900024	70	-
+NODE	EG.Pos.classnode.MilestoneTracker	269.900024	70	-
+NODE	EG.Pos.classnode.RewardGrant	257.8	50	-
+NODE	EG.Pos.classnode.RunController	117.8	50	-
+NODE	EG.Pos.classnode.SeedService	282	50	-
+NODE	EG.Pos.classnode.BiomePicker	294.1	50	-
+NODE	EG.Pos.classnode.WorldBuilder	233.6	70	-
+NODE	EG.Pos.classnode.TelemetryProbe	306.2	230	-
+NODE	EG.Pos.classnode.SfxPool	144.8	50	-
+NODE	EG.Pos.classnode.ClockOverlay	150.85	50	-
+NODE	EG.Pos.classnode.ClockLeakProbe	132.700012	50	-
+NODE	EG.Pos.classnode.HealthBarHud	138.75	50	-
+NODE	EG.Pos.classnode.CombatAudio	132.700012	50	-
+NODE	EG.Pos.classnode.HitVfx	132.700012	50	-
+NODE	EG.Pos.classnode.AchievementFeed	181.1	50	-
+NODE	EG.Pos.classnode.CombatAnalytics	175.05	50	-
+NODE	EG.Pos.classnode.CombatSave	138.75	50	-
+NODE	EG.Pos.classnode.TutorialCoach	156.9	50	-
+NODE	EG.Pos.classnode.AccessibilityCues	181.1	50	-
+NODE	EG.Pos.classnode.ReplayRecorder	150.85	50	-
+NODE	EG.Pos.classnode.WaveHud	162.950012	50	-
+NODE	EG.Pos.classnode.LedgerAudit	175.05	210	-
+NODE	EG.Pos.classnode.WalletHud	150.85	50	-
+NODE	EG.Pos.classnode.CurrencySave	156.9	50	-
+NODE	EG.Pos.classnode.HudProfiler	169	50	-
+NODE	EG.Pos.classnode.DivergenceLogger	162.950012	50	-
+NODE	EG.Pos.classnode.SyncTelemetry	181.1	50	-
+NODE	EG.Pos.classnode.CacheWriter	150.85	50	-
+NODE	EG.Pos.classnode.CacheReader	150.85	50	-
+NODE	EG.Pos.classnode.PlayerRig	144.8	110	-
+NODE	EG.Pos.classnode.CameraRig	144.8	70	-
+NODE	EG.Pos.classnode.HapticsBridge	144.8	70	-
+NODE	EG.Pos.classnode.AttractLoop	144.8	50	-
+NODE	EG.Pos.classnode.DebugWatcher	150.85	50	-
+NODE	EG.Pos.classnode.EndRunSummary	187.150009	70	-
+NODE	EG.Pos.classnode.WorldHud	162.950012	50	-
+NODE	EG.Pos.classnode.TelemetrySink	138.75	70	-
+NODE	EG.Pos.classnode.CrashReporter	169	70	-
+EDGE	EG.Pos.classnode.ReverbZoneTracker	EG.Pos.OnZoneBlendChanged.event	1	-	-
+EDGE	EG.Pos.OnZoneBlendChanged.event	EG.Pos.classnode.ReverbZoneTracker	1	-	-
+EDGE	EG.Pos.classnode.MusicDirector	EG.Pos.OnStingerRequested.event	1	-	-
+EDGE	EG.Pos.OnMixSnapshotChanged.event	EG.Pos.classnode.MusicDirector	1	-	-
+EDGE	EG.Pos.OnTickElapsed.event	EG.Pos.classnode.MusicDirector	1	-	-
+EDGE	EG.Pos.classnode.AudioMixerBridge	EG.Pos.OnMixSnapshotChanged.event	1	-	-
+EDGE	EG.Pos.OnZoneBlendChanged.event	EG.Pos.classnode.AudioMixerBridge	1	-	-
+EDGE	EG.Pos.OnStingerRequested.event	EG.Pos.classnode.AudioMixerBridge	1	-	-
+EDGE	EG.Pos.classnode.GameClock	EG.Pos.OnTickElapsed.event	1	-	-
+EDGE	EG.Pos.classnode.DamageDealer	EG.Pos.OnDamageDealt.event	1	-	-
+EDGE	EG.Pos.classnode.CombatResolver	EG.Pos.OnHitResolved.event	1	-	-
+EDGE	EG.Pos.OnDamageDealt.event	EG.Pos.classnode.CombatResolver	1	-	-
+EDGE	EG.Pos.classnode.HealthSystem	EG.Pos.OnHealthChanged.event	1	-	-
+EDGE	EG.Pos.OnHitResolved.event	EG.Pos.classnode.HealthSystem	1	-	-
+EDGE	EG.Pos.classnode.ThreatTable	EG.Pos.OnThreatChanged.event	1	-	-
+EDGE	EG.Pos.OnTickElapsed.event	EG.Pos.classnode.ThreatTable	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.ThreatTable	1	-	-
+EDGE	EG.Pos.classnode.AiDirector	EG.Pos.OnAggroShifted.event	1	-	-
+EDGE	EG.Pos.OnThreatChanged.event	EG.Pos.classnode.AiDirector	1	-	-
+EDGE	EG.Pos.classnode.EnemySpawner	EG.Pos.OnWaveEscalated.event	1	-	-
+EDGE	EG.Pos.OnAggroShifted.event	EG.Pos.classnode.EnemySpawner	1	-	-
+EDGE	EG.Pos.classnode.WalletService	EG.Pos.OnCurrencyChanged.event	1	-	-
+EDGE	EG.Pos.classnode.WalletService	EG.Pos.OnBalanceZeroed.event	1	-	-
+EDGE	EG.Pos.classnode.PriceOracle	EG.Pos.OnPriceTierChanged.event	1	-	-
+EDGE	EG.Pos.classnode.ShopWindow	EG.Pos.OnPurchaseConfirmed.event	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.ShopWindow	1	-	-
+EDGE	EG.Pos.OnStockReplenished.event	EG.Pos.classnode.ShopWindow	1	-	-
+EDGE	EG.Pos.classnode.VendorRestock	EG.Pos.OnStockReplenished.event	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.VendorRestock	1	-	-
+EDGE	EG.Pos.OnPurchaseConfirmed.event	EG.Pos.classnode.VendorRestock	1	-	-
+EDGE	EG.Pos.classnode.CaravanPlanner	EG.Pos.OnRouteScheduled.event	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.CaravanPlanner	1	-	-
+EDGE	EG.Pos.classnode.TradeAdvisor	EG.Pos.OnDealFlagged.event	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.TradeAdvisor	1	-	-
+EDGE	EG.Pos.classnode.PriceTicker	EG.Pos.OnTickerRolled.event	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.PriceTicker	1	-	-
+EDGE	EG.Pos.classnode.GameOverWatch	EG.Pos.OnBankruptcy.event	1	-	-
+EDGE	EG.Pos.OnBalanceZeroed.event	EG.Pos.classnode.GameOverWatch	1	-	-
+EDGE	EG.Pos.classnode.HudLayoutWatcher	EG.Pos.OnLayoutDirty.event	1	-	-
+EDGE	EG.Pos.classnode.HudThemeService	EG.Pos.OnThemeChanged.event	1	-	-
+EDGE	EG.Pos.classnode.HudRoot	EG.Pos.OnHudInvalidated.event	1	-	-
+EDGE	EG.Pos.classnode.HudRoot	EG.Pos.OnHudRelayouted.event	1	-	-
+EDGE	EG.Pos.OnLayoutDirty.event	EG.Pos.classnode.HudRoot	1	-	-
+EDGE	EG.Pos.OnThemeChanged.event	EG.Pos.classnode.HudRoot	1	-	-
+EDGE	EG.Pos.OnHudInvalidated.event	EG.Pos.classnode.HudRoot	1	-	-
+EDGE	EG.Pos.OnHudRelayouted.event	EG.Pos.classnode.HudRoot	1	-	-
+EDGE	EG.Pos.classnode.PeerLink	EG.Pos.OnPeerHeartbeat.event	1	-	-
+EDGE	EG.Pos.classnode.SyncAgent	EG.Pos.OnStateDiverged.event	1	-	-
+EDGE	EG.Pos.OnPeerHeartbeat.event	EG.Pos.classnode.SyncAgent	1	-	-
+EDGE	EG.Pos.OnStateDiverged.event	EG.Pos.classnode.SyncAgent	1	-	-
+EDGE	EG.Pos.classnode.CacheIndex	EG.Pos.OnCacheDirty.event	1	-	-
+EDGE	EG.Pos.OnWorldReady.event	EG.Pos.classnode.CacheIndex	1	-	-
+EDGE	EG.Pos.classnode.InputRouter	EG.Pos.OnMoveInput.event	1	-	-
+EDGE	EG.Pos.classnode.InputRouter	EG.Pos.OnLookInput.event	1	-	-
+EDGE	EG.Pos.classnode.InputRouter	EG.Pos.OnFireInput.event	1	-	-
+EDGE	EG.Pos.classnode.InputRouter	EG.Pos.OnAltFireInput.event	1	-	-
+EDGE	EG.Pos.classnode.SplashSequencer	EG.Pos.OnSplashDone.event	1	-	-
+EDGE	EG.Pos.classnode.TitleMenu	EG.Pos.OnTitleShown.event	1	-	-
+EDGE	EG.Pos.OnSplashDone.event	EG.Pos.classnode.TitleMenu	1	-	-
+EDGE	EG.Pos.classnode.LegacyBridge	EG.Pos.OnNeverHeard.event	1	-	-
+EDGE	EG.Pos.classnode.QuestLog	EG.Pos.OnObjectiveDone.event	1	-	-
+EDGE	EG.Pos.OnRewardGranted.event	EG.Pos.classnode.QuestLog	1	-	-
+EDGE	EG.Pos.classnode.MilestoneTracker	EG.Pos.OnMilestoneHit.event	1	-	-
+EDGE	EG.Pos.OnTickElapsed.event	EG.Pos.classnode.MilestoneTracker	1	-	-
+EDGE	EG.Pos.OnObjectiveDone.event	EG.Pos.classnode.MilestoneTracker	1	-	-
+EDGE	EG.Pos.classnode.RewardGrant	EG.Pos.OnRewardGranted.event	1	-	-
+EDGE	EG.Pos.OnMilestoneHit.event	EG.Pos.classnode.RewardGrant	1	-	-
+EDGE	EG.Pos.classnode.RunController	EG.Pos.OnRunStarted.event	1	-	-
+EDGE	EG.Pos.classnode.SeedService	EG.Pos.OnSeedReady.event	1	-	-
+EDGE	EG.Pos.OnRunStarted.event	EG.Pos.classnode.SeedService	1	-	-
+EDGE	EG.Pos.classnode.BiomePicker	EG.Pos.OnBiomeReady.event	1	-	-
+EDGE	EG.Pos.OnRunStarted.event	EG.Pos.classnode.BiomePicker	1	-	-
+EDGE	EG.Pos.classnode.WorldBuilder	EG.Pos.OnWorldReady.event	1	-	-
+EDGE	EG.Pos.OnSeedReady.event	EG.Pos.classnode.WorldBuilder	1	-	-
+EDGE	EG.Pos.OnBiomeReady.event	EG.Pos.classnode.WorldBuilder	1	-	-
+EDGE	EG.Pos.classnode.TelemetryProbe	EG.Pos.OnTelemetryBatched.event	1	-	-
+EDGE	EG.Pos.classnode.TelemetryProbe	EG.Pos.OnTelemetryDropped.event	1	-	-
+EDGE	EG.Pos.classnode.TelemetryProbe	EG.Pos.OnSessionSummarised.event	1	-	-
+EDGE	EG.Pos.classnode.TelemetryProbe	EG.Pos.OnCrashBreadcrumb.event	1	-	-
+EDGE	EG.Pos.OnMixSnapshotChanged.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnDamageDealt.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnWaveEscalated.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnCurrencyChanged.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnHudRelayouted.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnStateDiverged.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnFireInput.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnRunStarted.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnWorldReady.event	EG.Pos.classnode.TelemetryProbe	1	-	-
+EDGE	EG.Pos.OnStingerRequested.event	EG.Pos.classnode.SfxPool	1	-	-
+EDGE	EG.Pos.OnTickElapsed.event	EG.Pos.classnode.ClockOverlay	1	-	-
+EDGE	EG.Pos.OnTickElapsed.event	EG.Pos.classnode.ClockLeakProbe	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.HealthBarHud	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.CombatAudio	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.HitVfx	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.AchievementFeed	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.CombatAnalytics	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.CombatSave	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.TutorialCoach	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.AccessibilityCues	1	-	-
+EDGE	EG.Pos.OnHealthChanged.event	EG.Pos.classnode.ReplayRecorder	1	-	-
+EDGE	EG.Pos.OnWaveEscalated.event	EG.Pos.classnode.WaveHud	1	-	-
+EDGE	EG.Pos.OnCurrencyChanged.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnBalanceZeroed.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnPriceTierChanged.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnPurchaseConfirmed.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnStockReplenished.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnRouteScheduled.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnDealFlagged.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnTickerRolled.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnBankruptcy.event	EG.Pos.classnode.LedgerAudit	1	-	-
+EDGE	EG.Pos.OnCurrencyChanged.event	EG.Pos.classnode.WalletHud	1	-	-
+EDGE	EG.Pos.OnCurrencyChanged.event	EG.Pos.classnode.CurrencySave	1	-	-
+EDGE	EG.Pos.OnHudInvalidated.event	EG.Pos.classnode.HudProfiler	1	-	-
+EDGE	EG.Pos.OnStateDiverged.event	EG.Pos.classnode.DivergenceLogger	1	-	-
+EDGE	EG.Pos.OnStateDiverged.event	EG.Pos.classnode.SyncTelemetry	1	-	-
+EDGE	EG.Pos.OnCacheDirty.event	EG.Pos.classnode.CacheWriter	1	-	-
+EDGE	EG.Pos.OnCacheDirty.event	EG.Pos.classnode.CacheReader	1	-	-
+EDGE	EG.Pos.OnMoveInput.event	EG.Pos.classnode.PlayerRig	1	-	-
+EDGE	EG.Pos.OnLookInput.event	EG.Pos.classnode.PlayerRig	1	-	-
+EDGE	EG.Pos.OnFireInput.event	EG.Pos.classnode.PlayerRig	1	-	-
+EDGE	EG.Pos.OnAltFireInput.event	EG.Pos.classnode.PlayerRig	1	-	-
+EDGE	EG.Pos.OnMoveInput.event	EG.Pos.classnode.CameraRig	1	-	-
+EDGE	EG.Pos.OnLookInput.event	EG.Pos.classnode.CameraRig	1	-	-
+EDGE	EG.Pos.OnFireInput.event	EG.Pos.classnode.HapticsBridge	1	-	-
+EDGE	EG.Pos.OnAltFireInput.event	EG.Pos.classnode.HapticsBridge	1	-	-
+EDGE	EG.Pos.OnTitleShown.event	EG.Pos.classnode.AttractLoop	1	-	-
+EDGE	EG.Pos.OnNeverRaised.event	EG.Pos.classnode.DebugWatcher	1	-	-
+EDGE	EG.Pos.OnRunStarted.event	EG.Pos.classnode.EndRunSummary	1	-	-
+EDGE	EG.Pos.OnWorldReady.event	EG.Pos.classnode.EndRunSummary	1	-	-
+EDGE	EG.Pos.OnWorldReady.event	EG.Pos.classnode.WorldHud	1	-	-
+EDGE	EG.Pos.OnTelemetryBatched.event	EG.Pos.classnode.TelemetrySink	1	-	-
+EDGE	EG.Pos.OnTelemetryDropped.event	EG.Pos.classnode.TelemetrySink	1	-	-
+EDGE	EG.Pos.OnSessionSummarised.event	EG.Pos.classnode.CrashReporter	1	-	-
+EDGE	EG.Pos.OnCrashBreadcrumb.event	EG.Pos.classnode.CrashReporter	1	-	-
+OPT	0	1	0	320	56	18
+ADJ	EG.Pos.OnZoneBlendChanged.event	5035.125	721.17
+ADJ	EG.Pos.OnStingerRequested.event	6615.5874	976.738
+ADJ	EG.Pos.OnMixSnapshotChanged.event	5557.9126	976.738
+ADJ	EG.Pos.OnTickElapsed.event	2461.98755	584.212
+ADJ	EG.Pos.OnDamageDealt.event	484.2375	2264.03174
+ADJ	EG.Pos.OnHitResolved.event	1469.3125	2288.03174
+ADJ	EG.Pos.OnHealthChanged.event	2461.98755	2707.03174
+ADJ	EG.Pos.OnThreatChanged.event	3478.86255	2104.03223
+ADJ	EG.Pos.OnAggroShifted.event	4512.3374	2114.03223
+ADJ	EG.Pos.OnWaveEscalated.event	5557.9126	2121.03223
+ADJ	EG.Pos.OnCurrencyChanged.event	5557.9126	1791.0321
+ADJ	EG.Pos.OnBalanceZeroed.event	5557.9126	1627.0321
+ADJ	EG.Pos.OnPriceTierChanged.event	4512.3374	1334.738
+ADJ	EG.Pos.OnPurchaseConfirmed.event	5557.9126	1355.738
+ADJ	EG.Pos.OnStockReplenished.event	6615.5874	1276.738
+ADJ	EG.Pos.OnRouteScheduled.event	6615.5874	1443.738
+ADJ	EG.Pos.OnDealFlagged.event	6615.5874	1955.0321
+ADJ	EG.Pos.OnTickerRolled.event	6615.5874	1160.738
+ADJ	EG.Pos.OnBankruptcy.event	6615.5874	1554.0321
+ADJ	EG.Pos.OnLayoutDirty.event	4512.3374	2610.03174
+ADJ	EG.Pos.OnThemeChanged.event	4512.3374	2499.03174
+ADJ	EG.Pos.OnHudInvalidated.event	5035.125	2352.916
+ADJ	EG.Pos.OnHudRelayouted.event	5035.125	2668.42188
+ADJ	EG.Pos.OnPeerHeartbeat.event	4512.3374	2722.03174
+ADJ	EG.Pos.OnStateDiverged.event	5035.125	2749.20166
+ADJ	EG.Pos.OnCacheDirty.event	6615.5874	2799.03174
+ADJ	EG.Pos.OnMoveInput.event	5557.9126	3431.03174
+ADJ	EG.Pos.OnLookInput.event	5557.9126	3339.5918
+ADJ	EG.Pos.OnFireInput.event	5557.9126	3104.03174
+ADJ	EG.Pos.OnAltFireInput.event	5557.9126	3214.03174
+ADJ	EG.Pos.OnSplashDone.event	1469.3125	143.212
+ADJ	EG.Pos.OnTitleShown.event	2461.98755	143.212
+ADJ	EG.Pos.OnNeverRaised.event	2461.98755	244.212
+ADJ	EG.Pos.OnNeverHeard.event	2974.225	35.211998
+ADJ	EG.Pos.OnObjectiveDone.event	5557.9126	582.212
+ADJ	EG.Pos.OnMilestoneHit.event	3478.86255	524.212
+ADJ	EG.Pos.OnRewardGranted.event	4512.3374	533.212
+ADJ	EG.Pos.OnRunStarted.event	3478.86255	2824.03174
+ADJ	EG.Pos.OnSeedReady.event	4512.3374	2941.03174
+ADJ	EG.Pos.OnBiomeReady.event	4512.3374	2833.03174
+ADJ	EG.Pos.OnWorldReady.event	5557.9126	2897.03174
+ADJ	EG.Pos.OnTelemetryBatched.event	6615.5874	2351.03174
+ADJ	EG.Pos.OnTelemetryDropped.event	6615.5874	2469.03174
+ADJ	EG.Pos.OnSessionSummarised.event	6615.5874	2116.03223
+ADJ	EG.Pos.OnCrashBreadcrumb.event	6615.5874	2234.03174
+ADJ	EG.Pos.classnode.ReverbZoneTracker	5035.125	850.738
+ADJ	EG.Pos.classnode.MusicDirector	6086.75	977.738
+ADJ	EG.Pos.classnode.AudioMixerBridge	5035.125	977.738
+ADJ	EG.Pos.classnode.GameClock	1961.85	575.212
+ADJ	EG.Pos.classnode.DamageDealer	57.275	2255.03174
+ADJ	EG.Pos.classnode.CombatResolver	976.775	2279.03174
+ADJ	EG.Pos.classnode.HealthSystem	1961.85	2281.03174
+ADJ	EG.Pos.classnode.ThreatTable	2974.225	2105.03223
+ADJ	EG.Pos.classnode.AiDirector	3995.6	2105.03223
+ADJ	EG.Pos.classnode.EnemySpawner	5035.125	2112.03223
+ADJ	EG.Pos.classnode.WalletService	5035.125	1639.0321
+ADJ	EG.Pos.classnode.PriceOracle	3995.6	1325.738
+ADJ	EG.Pos.classnode.ShopWindow	5035.125	1325.738
+ADJ	EG.Pos.classnode.VendorRestock	6086.75	1277.738
+ADJ	EG.Pos.classnode.CaravanPlanner	5035.125	1452.0321
+ADJ	EG.Pos.classnode.TradeAdvisor	5035.125	1826.0321
+ADJ	EG.Pos.classnode.PriceTicker	5035.125	1151.738
+ADJ	EG.Pos.classnode.GameOverWatch	6086.75	1545.0321
+ADJ	EG.Pos.classnode.HudLayoutWatcher	3995.6	2601.03174
+ADJ	EG.Pos.classnode.HudThemeService	3995.6	2490.03174
+ADJ	EG.Pos.classnode.HudRoot	5035.125	2511.03174
+ADJ	EG.Pos.classnode.PeerLink	3995.6	2713.03174
+ADJ	EG.Pos.classnode.SyncAgent	5035.125	2876.5918
+ADJ	EG.Pos.classnode.CacheIndex	6086.75	2790.03174
+ADJ	EG.Pos.classnode.InputRouter	5035.125	3320.5918
+ADJ	EG.Pos.classnode.SplashSequencer	976.775	134.212
+ADJ	EG.Pos.classnode.TitleMenu	1961.85	134.212
+ADJ	EG.Pos.classnode.LegacyBridge	2461.98755	26.212
+ADJ	EG.Pos.classnode.QuestLog	5035.125	517.212
+ADJ	EG.Pos.classnode.MilestoneTracker	2974.225	575.212
+ADJ	EG.Pos.classnode.RewardGrant	3995.6	524.212
+ADJ	EG.Pos.classnode.RunController	2974.225	2386.03174
+ADJ	EG.Pos.classnode.SeedService	3995.6	2932.03174
+ADJ	EG.Pos.classnode.BiomePicker	3995.6	2824.03174
+ADJ	EG.Pos.classnode.WorldBuilder	5035.125	3003.5918
+ADJ	EG.Pos.classnode.TelemetryProbe	6086.75	2234.03174
+ADJ	EG.Pos.classnode.SfxPool	7072.80029	977.738
+ADJ	EG.Pos.classnode.ClockOverlay	2974.225	351.212
+ADJ	EG.Pos.classnode.ClockLeakProbe	2974.225	458.212
+ADJ	EG.Pos.classnode.HealthBarHud	2974.225	3242.03174
+ADJ	EG.Pos.classnode.CombatAudio	2974.225	2279.03174
+ADJ	EG.Pos.classnode.HitVfx	2974.225	3028.03174
+ADJ	EG.Pos.classnode.AchievementFeed	2974.225	2814.03174
+ADJ	EG.Pos.classnode.CombatAnalytics	2974.225	2707.03174
+ADJ	EG.Pos.classnode.CombatSave	2974.225	2600.03174
+ADJ	EG.Pos.classnode.TutorialCoach	2974.225	3135.03174
+ADJ	EG.Pos.classnode.AccessibilityCues	2974.225	2921.03174
+ADJ	EG.Pos.classnode.ReplayRecorder	2974.225	2493.03174
+ADJ	EG.Pos.classnode.WaveHud	5711.3877	2094.82
+ADJ	EG.Pos.classnode.LedgerAudit	7072.80029	1443.738
+ADJ	EG.Pos.classnode.WalletHud	6086.75	1709.0321
+ADJ	EG.Pos.classnode.CurrencySave	5724.363	1812.82007
+ADJ	EG.Pos.classnode.HudProfiler	5191.625	2310.704
+ADJ	EG.Pos.classnode.DivergenceLogger	5316.6	2770.98975
+ADJ	EG.Pos.classnode.SyncTelemetry	6086.75	2576.03174
+ADJ	EG.Pos.classnode.CacheWriter	7072.80029	2683.03174
+ADJ	EG.Pos.classnode.CacheReader	7072.80029	2790.03174
+ADJ	EG.Pos.classnode.PlayerRig	6086.75	3288.03174
+ADJ	EG.Pos.classnode.CameraRig	6086.75	3435.03174
+ADJ	EG.Pos.classnode.HapticsBridge	6086.75	3141.03174
+ADJ	EG.Pos.classnode.AttractLoop	2974.225	134.212
+ADJ	EG.Pos.classnode.DebugWatcher	2974.225	244.212
+ADJ	EG.Pos.classnode.EndRunSummary	6086.75	3014.03174
+ADJ	EG.Pos.classnode.WorldHud	6086.75	2897.03174
+ADJ	EG.Pos.classnode.TelemetrySink	7072.80029	2469.03174
+ADJ	EG.Pos.classnode.CrashReporter	7072.80029	2174.03174

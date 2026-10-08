@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- VoidCat fork: the golden check (canvaskit_34). See README.md. Not part of GraphLayout.sln. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <SignAssembly>false</SignAssembly>
+    <!-- Override on the command line if your folders differ: -p:CodeCompass=... -p:UnityManaged=... -p:AglDll=... -->
+    <CodeCompass Condition="'$(CodeCompass)' == ''">$(MSBuildProjectDirectory)\..\..\..\CodeCompass</CodeCompass>
+    <UnityManaged Condition="'$(UnityManaged)' == ''">C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Data\Managed</UnityManaged>
+    <AglDll Condition="'$(AglDll)' == ''">$(MSBuildProjectDirectory)\..\..\GraphLayout\MSAGL\bin\Release\netstandard2.0\VoidCat.Agl.dll</AglDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The engine under test: build it first (dotnet build -c Release GraphLayout/MSAGL). -->
+    <Reference Include="VoidCat.Agl"><HintPath>$(AglDll)</HintPath></Reference>
+    <!-- CanvasKit as Unity compiled it; Unity's types it needs. Not copied: found at run time (below). -->
+    <Reference Include="VoidCat.CanvasKit.Editor"><HintPath>$(CodeCompass)\Library\ScriptAssemblies\VoidCat.CanvasKit.Editor.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManaged)\UnityEngine\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="GoldenReplay.ProbeDirs" Value="$(CodeCompass)\Library\ScriptAssemblies;$(UnityManaged)\UnityEngine;$(UnityManaged);$(UnityManaged)\..\NetStandard\compat\2.1.0\shims\netfx" />
+    <RuntimeHostConfigurationOption Include="GoldenReplay.Dir" Value="$(MSBuildProjectDirectory)" />
+  </ItemGroup>
+</Project>

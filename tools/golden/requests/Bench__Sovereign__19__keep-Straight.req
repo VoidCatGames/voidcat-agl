@@ -1,0 +1,174 @@
+NODE	EG.Pos.classcentric.TimeScaleService	111.200005	30	-
+NODE	EG.Pos.classcentric.AnimatorSpeedControllerTests	170.6	30	-
+NODE	EG.Pos.classcentric.PauseMenuUITests	111.200005	30	-
+NODE	EG.Pos.classcentric.SpeedControlUITests	126.05	30	-
+NODE	EG.Pos.classcentric.AnimatorSpeedController	145.85	30	-
+NODE	EG.Pos.classcentric.PauseMenuUI	110	30	-
+NODE	EG.Pos.classcentric.SpeedControlUI	110	30	-
+NODE	EG.Pos.classcentric.TimeScaleServiceTests	135.950012	30	-
+NODE	EG.Pos.classcentric.ContentRegistry	110	30	-
+NODE	EG.Pos.classcentric.SovereignRTSExtension	135.950012	30	-
+NODE	EG.Pos.classcentric.ObstacleFadeService	126.05	30	-
+NODE	EG.Pos.classcentric.CinematicCameraService	140.9	30	-
+NODE	EG.Pos.classcentric.SovereignDramaticExtension	160.7	30	-
+NODE	EG.Pos.classcentric.InputManager	110	30	-
+NODE	EG.Pos.classcentric.DungeonHUD	110	30	-
+NODE	EG.Pos.classcentric.DungeonCameraController	145.85	30	-
+NODE	EG.Pos.classcentric.DungeonAutoCompleteDigSystem	170.6	30	-
+NODE	EG.Pos.classcentric.FlowFieldRebuildSystem	140.9	30	-
+NODE	EG.Pos.classcentric.DungeonDigPipelineTests	145.85	30	-
+NODE	EG.Pos.classcentric.DungeonDigSystemTests	135.950012	30	-
+NODE	EG.Pos.classcentric.DungeonDigSystem	111.200005	30	-
+NODE	EG.Pos.classcentric.DungeonInstabilitySystem	150.8	30	-
+NODE	EG.Pos.classcentric.BuildingRuntimeSystem	135.950012	30	-
+NODE	EG.Pos.classcentric.DungeonInstabilitySystemTests	175.55	30	-
+NODE	EG.Pos.classcentric.DungeonSurfaceBreachSystem	160.7	30	-
+NODE	EG.Pos.classcentric.DungeonSurfaceBreachTests	155.75	30	-
+NODE	EG.Pos.classcentric.CreatureTaskingService	140.9	30	-
+NODE	EG.Pos.classcentric.DungeonDesignator	116.15	30	-
+NODE	EG.Pos.classcentric.DungeonMeshManager	121.1	30	-
+NODE	EG.Pos.classcentric.DungeonRaycaster	111.200005	30	-
+NODE	EG.Pos.classcentric.of	110	30	-
+NODE	EG.Pos.classcentric.DungeonTestController	135.950012	30	-
+NODE	EG.Pos.classcentric.SVOManager	110	30	-
+NODE	EG.Pos.classcentric.SVOCarveSystem	110	30	-
+NODE	EG.Pos.classcentric.MeshReadbackState	116.15	30	-
+NODE	EG.Pos.classcentric.DungeonSmallCreaturePathfinder	180.5	30	-
+NODE	EG.Pos.classcentric.EssencePressureSimulation	155.75	30	-
+NODE	EG.Pos.classcentric.EssencePressureSimulationTests	180.5	30	-
+NODE	EG.Pos.classcentric.doc	110	30	-
+NODE	EG.Pos.classcentric.FluidPressureSimulationTests	170.6	30	-
+NODE	EG.Pos.classcentric.SceneManagerService	126.05	30	-
+NODE	EG.Pos.classcentric.DungeonCycleClock	116.15	30	-
+NODE	EG.Pos.classcentric.DungeonCycleClockTests	140.9	30	-
+NODE	EG.Pos.classcentric.SeasonClockTests	111.200005	30	-
+NODE	EG.Pos.classcentric.SeasonClock	110	30	-
+NODE	EG.Pos.classcentric.SeasonManager	110	30	-
+NODE	EG.Pos.classcentric.ChunkStreamingSystem	131	30	-
+NODE	EG.Pos.classcentric.ChunkStreamingTests	126.05	30	-
+NODE	EG.Pos.classcentric.ChunkLoadSystem	110	30	-
+NODE	EG.Pos.classcentric.ChunkSaveSystem	110	30	-
+NODE	EG.Pos.classcentric.SVOStreamingSystem	121.1	30	-
+NODE	EG.Pos.classcentric.SVOStreamingTests	116.15	30	-
+NODE	EG.Pos.classcentric.InputDeviceService	121.1	30	-
+NODE	EG.Pos.classcentric.GlyphImage	110	30	-
+NODE	EG.Pos.classcentric.InputManagerTests	116.15	30	-
+NODE	EG.Pos.classcentric.InputManagerTestable	131	30	-
+NODE	EG.Pos.classcentric.GameSettings	110	30	-
+NODE	EG.Pos.classcentric.GameManager	110	30	-
+NODE	EG.Pos.classcentric.GridNode	110	30	-
+NODE	EG.Pos.classcentric.with	110	30	-
+NODE	EG.Pos.classcentric.GridService	110	30	-
+NODE	EG.Pos.classcentric.GridDebug	110	30	-
+NODE	EG.Pos.classcentric.GridNodePositionVisualizer	160.7	30	-
+NODE	EG.Pos.classcentric.GridMaterial	110	30	-
+NODE	EG.Pos.classcentric.DungeonGPUDebugViz	121.1	30	-
+NODE	EG.Pos.classcentric.CopyPasteUtils	110	30	-
+NODE	EG.Pos.classcentric.StateMachine	110	30	-
+NODE	EG.Pos.classcentric.TweenInput	110	30	-
+NODE	EG.Pos.classcentric.ApplicationManager	121.1	30	-
+NODE	EG.Pos.classcentric.EventsReport	110	30	-
+NODE	EG.Pos.classcentric.SliceViewZMode	110	30	-
+NODE	EG.Pos.classcentric.SliceViewXMode	110	30	-
+NODE	EG.Pos.classcentric.InterfaceReferenceUtilities	165.650009	30	-
+NODE	EG.Pos.classcentric.EventBinding	110	30	-
+NODE	EG.Pos.classcentric.GridDirectionExtensions	145.85	30	-
+NODE	EG.Pos.classcentric.RefineHandles	110	30	-
+NODE	EG.Pos.classcentric.Unknown	110	30	-
+NODE	EG.Pos.classcentric.CarveSelectionRail	121.1	30	-
+NODE	EG.Pos.classcentric.SVOBrushInputTests	121.1	30	-
+NODE	EG.Pos.classcentric.DungeonCarver	110	30	-
+NODE	EG.Pos.classcentric.SyntheticSVODataSource	140.9	30	-
+NODE	EG.Pos.classcentric.SVOSerializationSystem	140.9	30	-
+NODE	EG.Pos.classcentric.DungeonChunkBoundaryVisualizer	180.5	30	-
+NODE	EG.Pos.classcentric.names	110	30	-
+NODE	EG.Pos.classcentric.MainToolbarElementStyler	150.8	30	-
+NODE	EG.Pos.classcentric.ScriptableObjectExtensions	160.7	30	-
+NODE	EG.Pos.classcentric.UnityObjectExtensions	135.950012	30	-
+NODE	EG.Pos.classcentric.MarkdownParser	110	30	-
+NODE	EG.Pos.classcentric.MarkdownViewerEditor	131	30	-
+NODE	EG.Pos.classcentric.IndentAttributeDrawer	135.950012	30	-
+NODE	EG.Pos.classcentric.SerializationUtils	121.1	30	-
+NODE	EG.Pos.classcentric.TypeUtils	110	30	-
+NODE	EG.Pos.classcentric.that	110	30	-
+NODE	EG.Pos.classcentric.TimerBootstrapper	116.15	30	-
+NODE	EG.Pos.classcentric.Noise	110	30	-
+NODE	EG.Pos.classcentric.NoiseBurst	110	30	-
+NODE	EG.Pos.classcentric.StateMachineGraphView	135.950012	30	-
+NODE	EG.Pos.classcentric.GuidRegenerator	110	30	-
+NODE	EG.Pos.classcentric.AsyncOperationExtensions	150.8	30	-
+NODE	EG.Pos.classcentric.TriggerOnInterval	116.15	30	-
+NODE	EG.Pos.classcentric.Gizmo	110	30	-
+NODE	EG.Pos.classcentric.UnityCache	110	30	-
+NODE	EG.Pos.classcentric.AssemblyUtils	110	30	-
+EDGE	EG.Pos.classcentric.TimeScaleService	EG.Pos.classcentric.AnimatorSpeedController	1	-	-
+EDGE	EG.Pos.classcentric.TimeScaleService	EG.Pos.classcentric.PauseMenuUI	1	-	-
+EDGE	EG.Pos.classcentric.TimeScaleService	EG.Pos.classcentric.SpeedControlUI	1	-	-
+EDGE	EG.Pos.classcentric.TimeScaleService	EG.Pos.classcentric.TimeScaleServiceTests	1	-	-
+EDGE	EG.Pos.classcentric.AnimatorSpeedControllerTests	EG.Pos.classcentric.AnimatorSpeedController	1	-	-
+EDGE	EG.Pos.classcentric.AnimatorSpeedControllerTests	EG.Pos.classcentric.PauseMenuUI	1	-	-
+EDGE	EG.Pos.classcentric.AnimatorSpeedControllerTests	EG.Pos.classcentric.SpeedControlUI	1	-	-
+EDGE	EG.Pos.classcentric.AnimatorSpeedControllerTests	EG.Pos.classcentric.TimeScaleServiceTests	1	-	-
+EDGE	EG.Pos.classcentric.PauseMenuUITests	EG.Pos.classcentric.AnimatorSpeedController	1	-	-
+EDGE	EG.Pos.classcentric.PauseMenuUITests	EG.Pos.classcentric.PauseMenuUI	1	-	-
+EDGE	EG.Pos.classcentric.PauseMenuUITests	EG.Pos.classcentric.SpeedControlUI	1	-	-
+EDGE	EG.Pos.classcentric.PauseMenuUITests	EG.Pos.classcentric.TimeScaleServiceTests	1	-	-
+EDGE	EG.Pos.classcentric.SpeedControlUITests	EG.Pos.classcentric.AnimatorSpeedController	1	-	-
+EDGE	EG.Pos.classcentric.SpeedControlUITests	EG.Pos.classcentric.PauseMenuUI	1	-	-
+EDGE	EG.Pos.classcentric.SpeedControlUITests	EG.Pos.classcentric.SpeedControlUI	1	-	-
+EDGE	EG.Pos.classcentric.SpeedControlUITests	EG.Pos.classcentric.TimeScaleServiceTests	1	-	-
+EDGE	EG.Pos.classcentric.SovereignRTSExtension	EG.Pos.classcentric.ObstacleFadeService	1	-	-
+EDGE	EG.Pos.classcentric.SovereignDramaticExtension	EG.Pos.classcentric.CinematicCameraService	1	-	-
+EDGE	EG.Pos.classcentric.InputManager	EG.Pos.classcentric.DungeonCameraController	1	-	-
+EDGE	EG.Pos.classcentric.DungeonHUD	EG.Pos.classcentric.DungeonCameraController	1	-	-
+EDGE	EG.Pos.classcentric.DungeonAutoCompleteDigSystem	EG.Pos.classcentric.FlowFieldRebuildSystem	1	-	-
+EDGE	EG.Pos.classcentric.DungeonAutoCompleteDigSystem	EG.Pos.classcentric.DungeonDigPipelineTests	1	-	-
+EDGE	EG.Pos.classcentric.DungeonAutoCompleteDigSystem	EG.Pos.classcentric.DungeonDigSystemTests	1	-	-
+EDGE	EG.Pos.classcentric.DungeonDigSystem	EG.Pos.classcentric.DungeonDigSystemTests	1	-	-
+EDGE	EG.Pos.classcentric.DungeonInstabilitySystem	EG.Pos.classcentric.BuildingRuntimeSystem	1	-	-
+EDGE	EG.Pos.classcentric.DungeonInstabilitySystem	EG.Pos.classcentric.DungeonInstabilitySystemTests	1	-	-
+EDGE	EG.Pos.classcentric.DungeonSurfaceBreachSystem	EG.Pos.classcentric.DungeonSurfaceBreachTests	1	-	-
+EDGE	EG.Pos.classcentric.CreatureTaskingService	EG.Pos.classcentric.DungeonHUD	1	-	-
+EDGE	EG.Pos.classcentric.CreatureTaskingService	EG.Pos.classcentric.DungeonDesignator	1	-	-
+EDGE	EG.Pos.classcentric.DungeonMeshManager	EG.Pos.classcentric.InputManager	1	-	-
+EDGE	EG.Pos.classcentric.DungeonMeshManager	EG.Pos.classcentric.DungeonRaycaster	1	-	-
+EDGE	EG.Pos.classcentric.DungeonMeshManager	EG.Pos.classcentric.of	1	-	-
+EDGE	EG.Pos.classcentric.DungeonMeshManager	EG.Pos.classcentric.DungeonTestController	1	-	-
+EDGE	EG.Pos.classcentric.SVOManager	EG.Pos.classcentric.of	1	-	-
+EDGE	EG.Pos.classcentric.SVOManager	EG.Pos.classcentric.MeshReadbackState	1	-	-
+EDGE	EG.Pos.classcentric.SVOManager	EG.Pos.classcentric.DungeonSmallCreaturePathfinder	1	-	-
+EDGE	EG.Pos.classcentric.SVOCarveSystem	EG.Pos.classcentric.of	1	-	-
+EDGE	EG.Pos.classcentric.SVOCarveSystem	EG.Pos.classcentric.MeshReadbackState	1	-	-
+EDGE	EG.Pos.classcentric.SVOCarveSystem	EG.Pos.classcentric.DungeonSmallCreaturePathfinder	1	-	-
+EDGE	EG.Pos.classcentric.EssencePressureSimulation	EG.Pos.classcentric.EssencePressureSimulationTests	1	-	-
+EDGE	EG.Pos.classcentric.doc	EG.Pos.classcentric.FluidPressureSimulationTests	1	-	-
+EDGE	EG.Pos.classcentric.SceneManagerService	EG.Pos.classcentric.DungeonRaycaster	1	-	-
+EDGE	EG.Pos.classcentric.DungeonCycleClock	EG.Pos.classcentric.DungeonCycleClockTests	1	-	-
+EDGE	EG.Pos.classcentric.DungeonCycleClock	EG.Pos.classcentric.SeasonClock	1	-	-
+EDGE	EG.Pos.classcentric.SeasonClockTests	EG.Pos.classcentric.SeasonClock	1	-	-
+EDGE	EG.Pos.classcentric.SeasonClockTests	EG.Pos.classcentric.DungeonCycleClockTests	1	-	-
+EDGE	EG.Pos.classcentric.SeasonClock	EG.Pos.classcentric.SeasonClockTests	1	-	-
+EDGE	EG.Pos.classcentric.SeasonClock	EG.Pos.classcentric.SeasonManager	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingSystem	EG.Pos.classcentric.DungeonMeshManager	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingSystem	EG.Pos.classcentric.SVOManager	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingSystem	EG.Pos.classcentric.ChunkStreamingTests	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingSystem	EG.Pos.classcentric.ChunkLoadSystem	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingTests	EG.Pos.classcentric.DungeonMeshManager	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingTests	EG.Pos.classcentric.SVOManager	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingTests	EG.Pos.classcentric.ChunkLoadSystem	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingSystem	EG.Pos.classcentric.ChunkSaveSystem	1	-	-
+EDGE	EG.Pos.classcentric.ChunkStreamingTests	EG.Pos.classcentric.ChunkSaveSystem	1	-	-
+EDGE	EG.Pos.classcentric.SVOStreamingSystem	EG.Pos.classcentric.ChunkStreamingTests	1	-	-
+EDGE	EG.Pos.classcentric.SVOStreamingSystem	EG.Pos.classcentric.SVOStreamingTests	1	-	-
+EDGE	EG.Pos.classcentric.InputDeviceService	EG.Pos.classcentric.GlyphImage	1	-	-
+EDGE	EG.Pos.classcentric.InputDeviceService	EG.Pos.classcentric.InputManagerTests	1	-	-
+EDGE	EG.Pos.classcentric.InputManager	EG.Pos.classcentric.SovereignRTSExtension	1	-	-
+EDGE	EG.Pos.classcentric.InputManager	EG.Pos.classcentric.InputManagerTests	1	-	-
+EDGE	EG.Pos.classcentric.InputManagerTestable	EG.Pos.classcentric.SovereignRTSExtension	1	-	-
+EDGE	EG.Pos.classcentric.InputManagerTestable	EG.Pos.classcentric.InputManagerTests	1	-	-
+EDGE	EG.Pos.classcentric.GameSettings	EG.Pos.classcentric.GameManager	1	-	-
+EDGE	EG.Pos.classcentric.GridNode	EG.Pos.classcentric.GridService	1	-	-
+EDGE	EG.Pos.classcentric.with	EG.Pos.classcentric.GridService	1	-	-
+EDGE	EG.Pos.classcentric.GridDebug	EG.Pos.classcentric.GridNodePositionVisualizer	1	-	-
+EDGE	EG.Pos.classcentric.doc	EG.Pos.classcentric.DungeonGPUDebugViz	1	-	-
+OPT	0	1	0	320	56	18

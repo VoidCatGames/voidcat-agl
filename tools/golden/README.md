@@ -1,0 +1,32 @@
+# Golden check — VoidCat fork
+
+Proves an engine change leaves every layout **bit-identical** (canvaskit_34). `GoldenReplay` lays out a fixed
+set of graphs through CodeCompass's `VCGraphLayout` (CanvasKit — the only way CodeCompass reaches the engine) and
+compares a SHA-256 of each result with the stored one. The hash covers every node position, every sampled route
+point, group boxes and reversed edges, with floats written as their exact bits, so a one-ulp move fails.
+
+## The sets
+- `requests/*.req` — 28 requests Lookout really sent the engine inside Unity (captured by CodeCompass's
+  `LookoutAglRequestCapture`): node sizes from Unity's text measurement, ports, edges, options, and (`ADJ`) the
+  positions Lookout's reposition hook set. Examples, Stress, Sovereign and the whole CodeCompass project; full
+  layouts, re-routes in every routing mode, class layouts. Hashes: `expected_unity.tsv`.
+- 360 seeded random graphs (generated in code, no data): sizes, groups, ports on every face, multi-edges,
+  self-loops, cycles, weights; both algorithms, both directions, every routing, with and without a hook.
+  Hashes: `expected_random.tsv`.
+
+## Run
+1. Build the engine: `dotnet build -c Release GraphLayout/MSAGL`
+2. Unity must have compiled CodeCompass at least once (the tool loads `Library/ScriptAssemblies/VoidCat.CanvasKit.Editor.dll`).
+3. `dotnet run -c Release --project tools/golden -- check`
+
+Options: `--threads N` (sets `AglThreading.RectilinearPathSearchThreads`; every count must give the same hashes),
+`--repeat N` (lays each case out N times in the same process; all must match), `--dump <folder>` (writes each
+layout's text, for diffing). Folders are assumed side by side (`..\CodeCompass`) and Unity 6000.6.4f1; override
+with `-p:CodeCompass=... -p:UnityManaged=... -p:AglDll=...` (all three: see `GoldenReplay.csproj`).
+
+`write` instead of `check` rewrites the hash files. Do that **only** when a layout change is intended and has been
+reviewed — and say so in the commit. Note: the hashes depend on CanvasKit's `AglLayoutProvider` too (it samples
+the routes), so a CanvasKit change that moves layouts also needs new hashes here and in CodeCompass's
+`CanvasKit/Tests/AglGolden~/expected.tsv` (the same dump, on a subset of the requests).
+
+Hashes as stored: engine `voidcat` @ 282f0c6, CodeCompass with the LeftRight-ports fix (2026-10-08).
