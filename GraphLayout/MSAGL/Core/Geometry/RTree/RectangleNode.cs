@@ -356,6 +356,10 @@ namespace VoidCat.Agl.Core.Geometry {
 
             if (nodes.Count == 1)return nodes[0];
 
+            // VoidCat fork: P = Point — the same algorithm on unboxed Rectangle values (see CreateOnRectangles).
+            if (typeof(P) == typeof(Point))
+                return CreateOnRectangles(nodes);
+
             //Finding the seeds
             
             //the first seed
@@ -385,6 +389,94 @@ namespace VoidCat.Agl.Core.Geometry {
 
             return ret;
 
+        }
+
+        // VoidCat fork: CreateRectangleNodeOnListOfNodes for P = Point, where every box is a Rectangle struct. The
+        // generic code unites and measures boxes through IRectangle<Point>, which boxes a new Rectangle for every
+        // Unite — several per node per tree level (~6 million to build one triangulation's tree on the whole-project
+        // graph). Here the same seeds, the same comparisons in the same order and the same Unite (the same
+        // Rectangle(Rectangle, Rectangle) constructor) and Area arithmetic run on unboxed values; only each tree
+        // node's box is boxed, as before. Same tree, node for node.
+        static RectangleNode<T, P> CreateOnRectangles(IList<RectangleNode<T, P>> nodes) {
+            if (nodes.Count == 0) return null;
+            if (nodes.Count == 1) return nodes[0];
+            var rects = new Rectangle[nodes.Count];
+            for (int i = 0; i < rects.Length; i++)
+                rects[i] = (Rectangle)(object)nodes[i].Rectangle;
+
+            int seed0 = 1;
+            int seed1 = ChooseSeeds(rects, ref seed0);
+
+            var gr0 = new List<RectangleNode<T, P>>();
+            var gr1 = new List<RectangleNode<T, P>>();
+            gr0.Add(nodes[seed0]);
+            gr1.Add(nodes[seed1]);
+            var box0 = rects[seed0];
+            var box1 = rects[seed1];
+            for (int i = 0; i < rects.Length; i++) {
+                if (i == seed0 || i == seed1)
+                    continue;
+                var box0_ = new Rectangle(box0, rects[i]);
+                double delta0 = box0_.Area - box0.Area;
+                var box1_ = new Rectangle(box1, rects[i]);
+                double delta1 = box1_.Area - box1.Area;
+                if (gr0.Count * GroupSplitThreshold < gr1.Count) {
+                    gr0.Add(nodes[i]);
+                    box0 = box0_;
+                } else if (gr1.Count * GroupSplitThreshold < gr0.Count) {
+                    gr1.Add(nodes[i]);
+                    box1 = box1_;
+                } else if (delta0 < delta1) {
+                    gr0.Add(nodes[i]);
+                    box0 = box0_;
+                } else if (delta1 < delta0) {
+                    gr1.Add(nodes[i]);
+                    box1 = box1_;
+                } else if (box0.Area < box1.Area) {
+                    gr0.Add(nodes[i]);
+                    box0 = box0_;
+                } else {
+                    gr1.Add(nodes[i]);
+                    box1 = box1_;
+                }
+            }
+            return new RectangleNode<T, P>(nodes.Count) {
+                Rectangle = (IRectangle<P>)(object)new Rectangle(box0, box1),
+                Left = CreateOnRectangles(gr0),
+                Right = CreateOnRectangles(gr1)
+            };
+        }
+
+        static int ChooseSeeds(Rectangle[] rects, ref int seed0) {
+            var b0 = rects[seed0];
+            double area = b0.Area;
+            for (int i = 0; i < rects.Length; i++) {
+                if (i == seed0)
+                    continue;
+                double area0 = new Rectangle(b0, rects[i]).Area;
+                if (area0 > area) {
+                    seed0 = i;
+                    area = area0;
+                }
+            }
+            int seed1 = 0;
+            for (int i = 0; i < rects.Length; i++) {
+                if (i != seed0) {
+                    seed1 = i;
+                    break;
+                }
+            }
+            area = new Rectangle(rects[seed0], rects[seed1]).Area;
+            for (int i = 0; i < rects.Length; i++) {
+                if (i == seed0)
+                    continue;
+                double area1 = new Rectangle(rects[seed0], rects[i]).Area;
+                if (area1 > area) {
+                    seed1 = i;
+                    area = area1;
+                }
+            }
+            return seed1;
         }
 
         static int ChooseSeeds(IList<RectangleNode<T,  P>> nodes, ref int seed0) {
