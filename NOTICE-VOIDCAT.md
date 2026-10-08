@@ -72,6 +72,11 @@ upstream.
    a vertex's four-entry array is kept between searches and marked not live instead of dropped. Every entry is
    filled exactly as a new one was, so searches see the same values in the same order. Allocation per Rectilinear
    re-route: 343 → 132 MB (107-event graph), 718 → 298 MB (whole CodeCompass project).
+11. **Parallel rectilinear path search: one hand-off per path found** (`MsmtRectilinearPath.cs`,
+   `SsstRectilinearPath.cs`): instead of rounds of one pair per thread, all remaining pairs are searched until one
+   finds a path (the calling thread searches too); searches on later pairs then give up, as their results would be
+   discarded. Still folded in pair order with the sequential bounds (item 8), so the result is the sequential one.
+   Only runs with `AglThreading.RectilinearPathSearchThreads` above 1.
 
 "Microsoft" is a trademark of Microsoft Corporation. This fork is not
 endorsed by, affiliated with, or supported by Microsoft.

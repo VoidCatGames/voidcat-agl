@@ -96,6 +96,12 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         // keeps one per slot and empties it per edge); null: allocated per search, as upstream.
         internal SearchScratch Scratch;
 
+        // VoidCat fork: for a search running alongside others (MsmtRectilinearPath.SearchUntilFound) — the search
+        // gives up, returning null, once a pair before its own has found a path (StopAbove.Value < PairIndex): its
+        // result would be thrown away. Null: never.
+        internal System.Runtime.CompilerServices.StrongBox<int> StopAbove;
+        internal int PairIndex;
+
         private VertexEntry[] EntriesOf(VisibilityVertexRectilinear v) {
             return this.Slot < 0 ? v.VertexEntries : v.SlotEntries(this.Slot);
         }
@@ -405,7 +411,15 @@ namespace VoidCat.Agl.Routing.Rectilinear {
             }
 
 
+            var untilStopCheck = 64;
             while (queue.Count > 0) {
+                if (this.StopAbove != null && --untilStopCheck == 0) {
+                    untilStopCheck = 64;
+                    if (System.Threading.Volatile.Read(ref this.StopAbove.Value) < this.PairIndex) {
+                        Cleanup();
+                        return null;
+                    }
+                }
                 var bestEntry = queue.Dequeue();
                 var bestVertex = bestEntry.Vertex;
                 if (bestVertex == Target) {

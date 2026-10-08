@@ -141,13 +141,15 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         /// <summary>
         /// VoidCat fork: the single-stage loop of GetPathStage with its vertex pairs searched in parallel, and the
         /// same result. Upstream, pair k is searched with the best cost found by pairs 0..k-1 as its bound, and a pair
-        /// is kept when it beats the best so far. Here: the pairs are searched, in parallel, all with the bound the
-        /// fold currently has; then the results are folded IN PAIR ORDER, exactly as upstream. While no pair has
-        /// improved the best, every pair's bound WAS that bound — its search is the sequential search, result for
-        /// result. When a pair does improve it, the pairs after it are searched again (another round) with the new
-        /// bound, so no pair's result is ever taken from a search with a bound the sequential loop would not have
-        /// used. Each search keeps its vertex entries in its own slot on the vertices (SsstRectilinearPath.Slot), so
-        /// concurrent searches on the shared visibility graph never see each other; the graph is not modified.
+        /// is kept when it beats the best so far. Here, once a first path exists: all remaining pairs are searched,
+        /// in parallel and taken in pair order, with the bound the fold has now, until some pair finds a path. Every
+        /// pair before the first such pair returned null with the bound the sequential loop would also have given it
+        /// — its search is the sequential search, result for result — so it and they are folded IN PAIR ORDER,
+        /// exactly as upstream. The pairs after it are searched again with the folded best (searches already running
+        /// on them give up: their results would be thrown away). So no pair's result is ever taken from a search
+        /// with a bound the sequential loop would not have used. Each search keeps its vertex entries in its own slot
+        /// on the vertices (SsstRectilinearPath.Slot), so concurrent searches on the shared visibility graph never
+        /// see each other; the graph is not modified.
         /// Measured on a 244-event graph: 16 pairs per edge, the closest pair the best in ~80 % of edges.
         /// </summary>
         private VertexEntry GetSingleStagePathInParallel(IEnumerable<VisibilityVertex> sources, IEnumerable<VisibilityVertex> targets,
@@ -191,7 +193,6 @@ namespace VoidCat.Agl.Routing.Rectilinear {
                 Fold(next, first.GetPathWithCost(null, p.Source, p.SourceCostAdjustment, null, p.Target, p.TargetCostAdjustment, bestCost));
             }
             while (next < pairs.Count) {
-                var bound = bestCost;
                 var count = pairs.Count - next;
                 if (count < MinPairsForParallel) {
                     // Few left: the upstream loop, one pair at a time.
@@ -202,19 +203,17 @@ namespace VoidCat.Agl.Routing.Rectilinear {
                     }
                     break;
                 }
-                // A round is one pair per thread: a pair that improves the best invalidates at most the rest of its round.
-                var end = Math.Min(pairs.Count, next + PairSearchThreads);
-                SearchRound(pairs, results, next, end, bound, bendsImportance);
-                // Fold in pair order while every searched pair's bound is the bound the sequential loop would have
-                // given it; at the first pair after an improvement, the round's remaining results are stale.
-                var k = next;
-                for (; k < end; k++) {
-                    if (bestCost != bound) {
-                        break;   // pair k's sequential bound is the improved cost: search it (and the rest) again
-                    }
+                // All remaining pairs, with the bound the fold has now, until one finds a path (with a bound, a search
+                // only returns a path that beats it). Every pair before that one has returned null — exactly what the
+                // sequential loop, with this same bound, would have got — so fold them and it in order. The pairs
+                // after it may have been searched with a bound the sequential loop would no longer use: search them
+                // again, with the folded best.
+                var found = SearchUntilFound(pairs, results, next, bestCost, bendsImportance);
+                var last = Math.Min(found, pairs.Count - 1);
+                for (var k = next; k <= last; k++) {
                     Fold(k, results[k]);
                 }
-                next = k;
+                next = last + 1;
             }
             return bestEntry;
         }
@@ -231,34 +230,63 @@ namespace VoidCat.Agl.Routing.Rectilinear {
             return new SsstRectilinearPath { BendsImportance = bendsImportance, Slot = slot, Scratch = ScratchFor(slot) };
         }
 
-        // Searches pairs[from..end) with the same bound on worker threads, each search in its own entry slot.
-        private void SearchRound(List<SearchPair> pairs, VertexEntry[] results, int from, int end, double bound, double bendsImportance) {
+        // Searches pairs[from..) with the same bound — the calling thread and up to PairSearchThreads - 1 workers, each
+        // search in its own entry slot, pairs taken in order — until a pair returns a path; pairs after the first such
+        // pair are not started. Returns that pair's index (pairs.Count if none did). Every pair before it has been
+        // searched and returned null; its own result is in results.
+        private int SearchUntilFound(List<SearchPair> pairs, VertexEntry[] results, int from, double bound, double bendsImportance) {
+            var end = pairs.Count;
             var threads = Math.Min(PairSearchThreads, end - from);
             var nextPair = from - 1;
-            var tasks = new System.Threading.Tasks.Task[threads];
+            var stop = new System.Runtime.CompilerServices.StrongBox<int>(end);   // the first pair found so far
             for (var t = 0; t < threads; t++) {
                 ScratchFor(t);   // created here, on this thread, before the workers start
             }
-            for (var t = 0; t < threads; t++) {
-                var slot = t;
-                tasks[t] = System.Threading.Tasks.Task.Factory.StartNew(() => {
-                    var calc = NewCalculator(bendsImportance, slot);
-                    while (true) {
-                        var k = System.Threading.Interlocked.Increment(ref nextPair);
-                        if (k >= end) {
-                            return;
-                        }
-                        var p = pairs[k];
-                        results[k] = calc.GetPathWithCost(null, p.Source, p.SourceCostAdjustment, null, p.Target, p.TargetCostAdjustment, bound);
+            void Work(int slot) {
+                var calc = NewCalculator(bendsImportance, slot);
+                calc.StopAbove = stop;
+                while (true) {
+                    var k = System.Threading.Interlocked.Increment(ref nextPair);
+                    if (k >= end || k > System.Threading.Volatile.Read(ref stop.Value)) {
+                        return;
                     }
-                }, System.Threading.CancellationToken.None, System.Threading.Tasks.TaskCreationOptions.DenyChildAttach,
-                   System.Threading.Tasks.TaskScheduler.Default);
+                    var p = pairs[k];
+                    calc.PairIndex = k;
+                    var r = calc.GetPathWithCost(null, p.Source, p.SourceCostAdjustment, null, p.Target, p.TargetCostAdjustment, bound);
+                    results[k] = r;
+                    if (r != null) {
+                        // stop.Value = min(stop.Value, k)
+                        var seen = System.Threading.Volatile.Read(ref stop.Value);
+                        while (k < seen) {
+                            var was = System.Threading.Interlocked.CompareExchange(ref stop.Value, k, seen);
+                            if (was == seen) break;
+                            seen = was;
+                        }
+                    }
+                }
+            }
+            var tasks = new System.Threading.Tasks.Task[threads - 1];
+            for (var t = 1; t < threads; t++) {
+                var slot = t;
+                tasks[t - 1] = System.Threading.Tasks.Task.Factory.StartNew(() => Work(slot),
+                    System.Threading.CancellationToken.None, System.Threading.Tasks.TaskCreationOptions.DenyChildAttach,
+                    System.Threading.Tasks.TaskScheduler.Default);
+            }
+            Exception mine = null;
+            try {
+                Work(0);
+            } catch (Exception e) {
+                mine = e;
             }
             try {
                 System.Threading.Tasks.Task.WaitAll(tasks);
             } catch (AggregateException e) when (e.InnerExceptions.Count > 0) {
-                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerExceptions[0]).Throw();
+                if (mine == null) mine = e.InnerExceptions[0];
             }
+            if (mine != null) {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(mine).Throw();
+            }
+            return stop.Value;
         }
 
         private static void UpdateTargetEntriesForEachDirection(VertexEntry[] targetVertexEntries, VertexEntry[] tempTargetEntries,
