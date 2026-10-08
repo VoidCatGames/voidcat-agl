@@ -92,6 +92,9 @@ upstream.
    updates ran `foreach` over each vertex's edge arrays through `IList`, allocating an enumerator per vertex visit,
    once per simplex iteration. They now index the arrays — same edges, same order (out-edges, then in-edges).
    Layered layout of the 107-event graph ≈ 25–30 % faster; 47 MB less allocated per layout.
+15. **Progress events only built when heard** (`Core/AlgorithmBase.cs`): `ProgressSteps` created a
+   `ProgressChangedEventArgs` on every step and then dropped it when nothing listened (≈ 13 MB per layout of the
+   107-event graph). It is now created only when there is a listener. Progress reporting is unchanged.
 
 "Microsoft" is a trademark of Microsoft Corporation. This fork is not
 endorsed by, affiliated with, or supported by Microsoft.

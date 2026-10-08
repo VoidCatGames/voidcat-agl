@@ -284,7 +284,10 @@ namespace VoidCat.Agl.Core
                 progressRatio = 1.0;
             }
 
-            this.NotifyProgressChanged(this, new ProgressChangedEventArgs(progressRatio));
+            // VoidCat fork: only build the event args when someone listens (NotifyProgressChanged does nothing
+            // otherwise) — progress steps run hundreds of thousands of times per layout.
+            if (ProgressChanged != null)
+                this.NotifyProgressChanged(this, new ProgressChangedEventArgs(progressRatio));
         }
 
         /// <summary>
