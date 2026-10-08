@@ -92,6 +92,10 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         // (one search at a time); 0..MaxSearchSlots-1: in that per-worker slot, so searches can run in parallel.
         internal int Slot = -1;
 
+        // VoidCat fork: where this search takes its vertex entries, queue and visited list from (MsmtRectilinearPath
+        // keeps one per slot and empties it per edge); null: allocated per search, as upstream.
+        internal SearchScratch Scratch;
+
         private VertexEntry[] EntriesOf(VisibilityVertexRectilinear v) {
             return this.Slot < 0 ? v.VertexEntries : v.SlotEntries(this.Slot);
         }
@@ -113,8 +117,16 @@ namespace VoidCat.Agl.Routing.Rectilinear {
             }
 
             // This path starts lower than upperBoundOnCost, so create our structures and process it.
-            this.queue = new VertexEntryQueue();
-            this.visitedVertices = new List<VisibilityVertexRectilinear> { source };
+            if (this.Scratch != null) {
+                this.queue = this.Scratch.Queue;
+                this.queue.Clear();
+                this.visitedVertices = this.Scratch.Visited;
+                this.visitedVertices.Clear();
+                this.visitedVertices.Add(source);
+            } else {
+                this.queue = new VertexEntryQueue();
+                this.visitedVertices = new List<VisibilityVertexRectilinear> { source };
+            }
 
             if (sourceVertexEntries == null) {
                 EnqueueInitialVerticesFromSource(cost);
@@ -338,7 +350,10 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         }
 
         private void EnqueueEntry(VertexEntry bestEntry, VisibilityVertexRectilinear neigVer, double length, int numberOfBends, double cost) {
-            var entry = new VertexEntry(neigVer, bestEntry, length, numberOfBends, cost);
+            var entry = this.Scratch != null
+                ? this.Scratch.NewEntry(neigVer, bestEntry, length, numberOfBends, cost,
+                                        CompassVector.PureDirectionFromPointToPoint(bestEntry.Vertex.Point, neigVer.Point))
+                : new VertexEntry(neigVer, bestEntry, length, numberOfBends, cost);
             SetEntry(neigVer, entry);
             this.queue.Enqueue(entry, entry.Cost);
         }
@@ -346,7 +361,9 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         // VoidCat fork: dirToNeighbor is PureDirectionFromPointToPoint(bestEntry.Vertex.Point, neigVer.Point), which
         // the VertexEntry constructor would otherwise compute again from the same two points.
         private void EnqueueEntry(VertexEntry bestEntry, VisibilityVertexRectilinear neigVer, double length, int numberOfBends, double cost, Direction dirToNeighbor) {
-            var entry = new VertexEntry(neigVer, bestEntry, length, numberOfBends, cost, dirToNeighbor);
+            var entry = this.Scratch != null
+                ? this.Scratch.NewEntry(neigVer, bestEntry, length, numberOfBends, cost, dirToNeighbor)
+                : new VertexEntry(neigVer, bestEntry, length, numberOfBends, cost, dirToNeighbor);
             SetEntry(neigVer, entry);
             this.queue.Enqueue(entry, entry.Cost);
         }
@@ -488,9 +505,10 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         }
 
         private void EnqueueInitialVerticesFromSource(double cost) {
-            var bestEntry = new VertexEntry(this.Source, null, 0, 0, cost) {
-                IsClosed = true
-            };
+            var bestEntry = this.Scratch != null
+                ? this.Scratch.NewEntry(this.Source, null, 0, 0, cost, Direction. None)
+                : new VertexEntry(this.Source, null, 0, 0, cost);
+            bestEntry.IsClosed = true;
 
             // This routine is only called once so don't worry about optimizing foreach.where
             foreach (var edge in this.Source.OutEdges.Where(IsPassable)) {

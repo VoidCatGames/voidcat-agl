@@ -18,6 +18,12 @@ namespace VoidCat.Agl.Routing.Rectilinear {
 
         internal int Count { get { return heapSize; } }
 
+        // VoidCat fork: empty, for the next search (SearchScratch) — keeps the grown array. Only slots
+        // 1..heapSize are ever read, so what the old ones hold doesn't matter.
+        internal void Clear() {
+            heapSize = 0;
+        }
+
         // The entry is in THIS queue: an entry may still carry the index of an earlier search's queue
         // (multistage source entries are enqueued again), which the dictionary of the generic queue never held.
         bool Contains(VertexEntry h) {

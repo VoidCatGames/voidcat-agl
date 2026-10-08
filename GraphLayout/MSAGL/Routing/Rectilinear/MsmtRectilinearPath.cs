@@ -13,6 +13,14 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         // Temporary for accumulating target entries.
         private readonly VertexEntry[] currentPassTargetEntries = new VertexEntry[4];
 
+        // VoidCat fork: reused search state (SearchScratch) — [0] for the searches on this thread (slot -1), [s + 1]
+        // for worker slot s. Each is used by one search at a time.
+        private readonly SearchScratch[] scratch = new SearchScratch[VisibilityVertexRectilinear.MaxSearchSlots + 1];
+
+        private SearchScratch ScratchFor(int slot) {
+            return this.scratch[slot + 1] ?? (this.scratch[slot + 1] = new SearchScratch());
+        }
+
         public MsmtRectilinearPath(double bendPenalty) {
             this.bendPenaltyAsAPercentageOfDistance = bendPenalty;
         }
@@ -24,6 +32,10 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         /// <param name="targets">One or more target vertices</param>
         /// <returns>A single enumeration of path points.</returns>
         internal IEnumerable<Point> GetPath(IEnumerable<VisibilityVertex> sources, IEnumerable<VisibilityVertex> targets) {
+            // VoidCat fork: the previous edge's entries are dead (its path was restored to points); hand them out again.
+            foreach (var s in this.scratch) {
+                if (s != null) s.Reset();
+            }
             var entry = GetPathStage(null, sources, null, targets);
             return SsstRectilinearPath.RestorePath(entry);
         }
@@ -37,7 +49,7 @@ namespace VoidCat.Agl.Routing.Rectilinear {
         /// <param name="targetVertexEntries">The VertexEntry array that is in the target at the end of the stage.</param>
         private VertexEntry GetPathStage(VertexEntry[] sourceVertexEntries, IEnumerable<VisibilityVertex> sources,
                                                 VertexEntry[] targetVertexEntries, IEnumerable<VisibilityVertex> targets) {
-            var ssstCalculator = new SsstRectilinearPath();
+            var ssstCalculator = new SsstRectilinearPath { Scratch = ScratchFor(-1) };   // VoidCat fork: Scratch
             VertexEntry bestEntry = null;
 
             // This contains the best (lowest) path cost after normalizing origins to the center of the sources
@@ -215,15 +227,18 @@ namespace VoidCat.Agl.Routing.Rectilinear {
             }
         }
 
-        private static SsstRectilinearPath NewCalculator(double bendsImportance, int slot) {
-            return new SsstRectilinearPath { BendsImportance = bendsImportance, Slot = slot };
+        private SsstRectilinearPath NewCalculator(double bendsImportance, int slot) {
+            return new SsstRectilinearPath { BendsImportance = bendsImportance, Slot = slot, Scratch = ScratchFor(slot) };
         }
 
         // Searches pairs[from..end) with the same bound on worker threads, each search in its own entry slot.
-        private static void SearchRound(List<SearchPair> pairs, VertexEntry[] results, int from, int end, double bound, double bendsImportance) {
+        private void SearchRound(List<SearchPair> pairs, VertexEntry[] results, int from, int end, double bound, double bendsImportance) {
             var threads = Math.Min(PairSearchThreads, end - from);
             var nextPair = from - 1;
             var tasks = new System.Threading.Tasks.Task[threads];
+            for (var t = 0; t < threads; t++) {
+                ScratchFor(t);   // created here, on this thread, before the workers start
+            }
             for (var t = 0; t < threads; t++) {
                 var slot = t;
                 tasks[t] = System.Threading.Tasks.Task.Factory.StartNew(() => {

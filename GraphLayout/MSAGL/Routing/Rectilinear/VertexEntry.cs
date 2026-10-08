@@ -28,6 +28,27 @@ namespace VoidCat.Agl.Routing.Rectilinear {
             this.ResetEntry(prevEntry, length, numberOfBends, cost);
         }
 
+        /// <summary>
+        /// VoidCat fork: an empty entry for a <see cref="SearchScratch"/> to fill with <see cref="Init"/>.
+        /// </summary>
+        internal VertexEntry() {
+        }
+
+        /// <summary>
+        /// VoidCat fork: (re)fills a pooled entry — every field, as the constructor taking a direction leaves a new one.
+        /// </summary>
+        internal void Init(VisibilityVertexRectilinear vertex, VertexEntry prevEntry, double length, int numberOfBends, double cost, Direction direction) {
+            this.Vertex = vertex;
+            this.Direction = direction;
+            this.PreviousEntry = prevEntry;
+            this.Length = length;
+            this.NumberOfBends = numberOfBends;
+            this.Cost = cost;
+            this.IsClosed = false;
+            this.HeapIndex = 0;
+            this.HeapPriority = 0;
+        }
+
         public void ResetEntry(VertexEntry prevEntry, double length, int numberOfBends, double cost) {
             // A new prevEntry using the same previous vertex but a different entry to that vertex is valid here;
             // e.g. we could have prevEntry from S, which in turn had a prevEntry from E, replaced by prevEntry from

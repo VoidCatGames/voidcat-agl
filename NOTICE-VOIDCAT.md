@@ -65,6 +65,13 @@ upstream.
    `Random(1)` for the whole process, so multi-edges and bundled Splines came out differently depending on what
    had been laid out before. Each `SplineRouter` run now starts its own `Random(1)`, per thread, and puts the
    previous one back afterwards. A layout now gives the routes the first layout in a fresh process gave.
+10. **Rectilinear path search: no allocation per expansion** (`Routing/Rectilinear/SearchScratch.cs`, new;
+   `SsstRectilinearPath.cs`, `MsmtRectilinearPath.cs`, `VertexEntry.cs`, `VertexEntryQueue.cs`,
+   `VisibilityVertexRectilinear.cs`): vertex entries, the priority queue and the visited list come from a scratch
+   object per search slot that is emptied when the next edge starts (the previous edge's entries are dead by then);
+   a vertex's four-entry array is kept between searches and marked not live instead of dropped. Every entry is
+   filled exactly as a new one was, so searches see the same values in the same order. Allocation per Rectilinear
+   re-route: 343 → 132 MB (107-event graph), 718 → 298 MB (whole CodeCompass project).
 
 "Microsoft" is a trademark of Microsoft Corporation. This fork is not
 endorsed by, affiliated with, or supported by Microsoft.
