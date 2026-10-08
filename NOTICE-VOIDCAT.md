@@ -77,6 +77,12 @@ upstream.
    finds a path (the calling thread searches too); searches on later pairs then give up, as their results would be
    discarded. Still folded in pair order with the sequential bounds (item 8), so the result is the sequential one.
    Only runs with `AglThreading.RectilinearPathSearchThreads` above 1.
+12. **Optional parallel cone spanner** (`Core/AglThreading.cs`: `ConeSpannerThreads`, default 1 = upstream, and
+   `ForEachIndex`; `Routing/Spline/ConeSpanner/ConeSpanner.cs`, `LineSweeper.cs`): the spline router's visibility
+   graph over obstacles with no border polyline (the top level — where nearly all its time goes) sweeps its cone
+   directions on several threads. Each sweep records the edges it would add instead of adding them; they are then
+   added direction by direction, so the graph receives exactly the sequential loop's AddEdge calls in its order.
+   Sweeps with a border polyline (inside a cluster) insert points into it, so they stay sequential.
 
 "Microsoft" is a trademark of Microsoft Corporation. This fork is not
 endorsed by, affiliated with, or supported by Microsoft.

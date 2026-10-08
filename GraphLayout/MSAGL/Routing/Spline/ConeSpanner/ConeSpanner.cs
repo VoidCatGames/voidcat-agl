@@ -71,6 +71,10 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
 
         protected override void RunInternal() {
             double offset =  2*Math.PI - coneAngle/2;
+            if (!Bidirectional && BorderPolyline == null && AglThreading.ConeSpannerThreads > 1) {
+                RunDirectionsInParallel(offset);
+                return;
+            }
             if (!Bidirectional) {
                 double angle;
                 for (int i = 0; (angle = coneAngle*i) <= offset; i++) {
@@ -80,6 +84,27 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
             }
             else
                 HandleBideractionalCase();
+        }
+
+        // VoidCat fork: the loop above with the sweeps on several threads. Without a border polyline a sweep changes
+        // nothing shared (only a border sweep inserts points into the border), and it only ever adds edges to the
+        // graph without reading it; so each direction's sweep records its edges, and they are added afterwards in
+        // direction order — the same AddEdge calls, in the same order, as the loop makes.
+        void RunDirectionsInParallel(double offset) {
+            var directions = new List<Point>();
+            double angle;
+            for (int i = 0; (angle = coneAngle*i) <= offset; i++)
+                directions.Add(new Point(Math.Cos(angle), Math.Sin(angle)));
+            var recorded = new List<LineSweeper.RecordedEdge>[directions.Count];
+            AglThreading.ForEachIndex(directions.Count, AglThreading.ConeSpannerThreads, i => {
+                var edges = new List<LineSweeper.RecordedEdge>();
+                LineSweeper.SweepRecording(_obstacles, directions[i], coneAngle, Ports, edges);
+                recorded[i] = edges;
+            });
+            for (int i = 0; i < directions.Count; i++) {
+                ProgressStep();
+                LineSweeper.AddRecorded(recorded[i], _visibilityGraph);
+            }
         }
 
         void HandleBideractionalCase() {

@@ -72,8 +72,37 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
         void CreatePortEdges() {
             if (portEdgesGraph != null)
                 foreach (var edge in portEdgesGraph.Edges) {
-                    visibilityGraph.AddEdge(edge.SourcePoint, edge.TargetPoint, PortEdgesCreator);
+                    if (recorder != null) recorder.Add(new RecordedEdge(edge.SourcePoint, edge.TargetPoint, true));   // VoidCat fork
+                    else visibilityGraph.AddEdge(edge.SourcePoint, edge.TargetPoint, PortEdgesCreator);
                 }
+        }
+
+        // VoidCat fork: a sweep running alongside the other directions (ConeSpanner, AglThreading.ConeSpannerThreads)
+        // records the edges it would add, in order, instead of adding them; ConeSpanner adds them afterwards, direction
+        // by direction, exactly as the sequential sweeps would have. Null: add directly, as upstream.
+        internal readonly struct RecordedEdge {
+            internal readonly Point Source, Target;
+            internal readonly bool IsPortEdge;
+            internal RecordedEdge(Point source, Point target, bool isPortEdge) { Source = source; Target = target; IsPortEdge = isPortEdge; }
+        }
+
+        List<RecordedEdge> recorder;
+
+        /// <summary>VoidCat fork: <see cref="Sweep"/>, recording the edges instead of adding them (see recorder).</summary>
+        internal static void SweepRecording(IEnumerable<Polyline> obstacles, Point direction, double coneAngle,
+                                            Set<Point> ports, List<RecordedEdge> recorder) {
+            var cs = new LineSweeper(obstacles, direction, direction.Rotate(-coneAngle/2),
+                                     direction.Rotate(coneAngle/2), null, ports, null) { recorder = recorder };
+            cs.Calculate();
+        }
+
+        /// <summary>VoidCat fork: adds recorded edges as the sweep would have added them.</summary>
+        internal static void AddRecorded(List<RecordedEdge> recorded, VisibilityGraph visibilityGraph) {
+            Func<VisibilityVertex, VisibilityVertex, VisibilityEdge> portEdgesCreator = (a, b) => new TollFreeVisibilityEdge(a, b);
+            foreach (var e in recorded) {
+                if (e.IsPortEdge) visibilityGraph.AddEdge(e.Source, e.Target, portEdgesCreator);
+                else visibilityGraph.AddEdge(e.Source, e.Target);
+            }
         }
 
         void CloseRemainingCones() {
@@ -223,6 +252,8 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
         void AddEdgeAndRemoveCone(Cone cone, Point p) {
             if (Ports != null && Ports.Contains(cone.Apex))
                 CreatePortEdge(cone, p);
+            else if (recorder != null)
+                recorder.Add(new RecordedEdge(cone.Apex, p, false));   // VoidCat fork
             else
                 visibilityGraph.AddEdge(cone.Apex, p);
             RemoveCone(cone);
