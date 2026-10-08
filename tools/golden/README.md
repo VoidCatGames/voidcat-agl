@@ -19,7 +19,7 @@ point, group boxes and reversed edges, with floats written as their exact bits, 
 2. Unity must have compiled CodeCompass at least once (the tool loads `Library/ScriptAssemblies/VoidCat.CanvasKit.Editor.dll`).
 3. `dotnet run -c Release --project tools/golden -- check`
 
-Options: `--threads N` (sets `AglThreading.RectilinearPathSearchThreads`; every count must give the same hashes),
+Options: `--threads N` (sets every `AglThreading` switch — path search, cone spanner; every count must give the same hashes),
 `--repeat N` (lays each case out N times in the same process; all must match), `--dump <folder>` (writes each
 layout's text, for diffing). Folders are assumed side by side (`..\CodeCompass`) and Unity 6000.6.4f1; override
 with `-p:CodeCompass=... -p:UnityManaged=... -p:AglDll=...` (all three: see `GoldenReplay.csproj`).

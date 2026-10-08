@@ -58,9 +58,10 @@ static class GoldenReplay {
     static void Usage() =>
         Console.WriteLine("usage: GoldenReplay [check|write] [--threads N] [--repeat N] [--dump <folder>]");
 
+    // Every AglThreading switch the engine has (each must give the same layouts at any count).
     static void SetThreads(int n) {
-        var t = typeof(VoidCat.Agl.Core.AglThreading);
-        t.GetProperty("RectilinearPathSearchThreads").SetValue(null, n);
+        foreach (var p in typeof(VoidCat.Agl.Core.AglThreading).GetProperties())
+            if (p.PropertyType == typeof(int) && p.CanWrite && p.Name.EndsWith("Threads")) p.SetValue(null, n);
     }
 
     static bool RunSet(string set, List<Case> cases, string expectedPath, string mode, int repeat, string dumpDir) {
