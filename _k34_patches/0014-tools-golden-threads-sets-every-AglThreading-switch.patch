@@ -1,0 +1,43 @@
+From 2a42ea9b8e7a3b4795314bb3562c3acdde647b02 Mon Sep 17 00:00:00 2001
+From: Jeff <jeffrey.m.hersh@gmail.com>
+Date: Thu, 8 Oct 2026 16:46:16 -0400
+Subject: [PATCH 14/14] tools/golden: --threads sets every AglThreading switch
+
+---
+ tools/golden/GoldenReplay.cs | 5 +++--
+ tools/golden/README.md       | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/tools/golden/GoldenReplay.cs b/tools/golden/GoldenReplay.cs
+index eff3c61..e5bf4fd 100644
+--- a/tools/golden/GoldenReplay.cs
++++ b/tools/golden/GoldenReplay.cs
+@@ -58,9 +58,10 @@ static class GoldenReplay {
+     static void Usage() =>
+         Console.WriteLine("usage: GoldenReplay [check|write] [--threads N] [--repeat N] [--dump <folder>]");
+ 
++    // Every AglThreading switch the engine has (each must give the same layouts at any count).
+     static void SetThreads(int n) {
+-        var t = typeof(VoidCat.Agl.Core.AglThreading);
+-        t.GetProperty("RectilinearPathSearchThreads").SetValue(null, n);
++        foreach (var p in typeof(VoidCat.Agl.Core.AglThreading).GetProperties())
++            if (p.PropertyType == typeof(int) && p.CanWrite && p.Name.EndsWith("Threads")) p.SetValue(null, n);
+     }
+ 
+     static bool RunSet(string set, List<Case> cases, string expectedPath, string mode, int repeat, string dumpDir) {
+diff --git a/tools/golden/README.md b/tools/golden/README.md
+index a679559..d4aa502 100644
+--- a/tools/golden/README.md
++++ b/tools/golden/README.md
+@@ -19,7 +19,7 @@ point, group boxes and reversed edges, with floats written as their exact bits,
+ 2. Unity must have compiled CodeCompass at least once (the tool loads `Library/ScriptAssemblies/VoidCat.CanvasKit.Editor.dll`).
+ 3. `dotnet run -c Release --project tools/golden -- check`
+ 
+-Options: `--threads N` (sets `AglThreading.RectilinearPathSearchThreads`; every count must give the same hashes),
++Options: `--threads N` (sets every `AglThreading` switch — path search, cone spanner; every count must give the same hashes),
+ `--repeat N` (lays each case out N times in the same process; all must match), `--dump <folder>` (writes each
+ layout's text, for diffing). Folders are assumed side by side (`..\CodeCompass`) and Unity 6000.6.4f1; override
+ with `-p:CodeCompass=... -p:UnityManaged=... -p:AglDll=...` (all three: see `GoldenReplay.csproj`).
+-- 
+2.43.0
+

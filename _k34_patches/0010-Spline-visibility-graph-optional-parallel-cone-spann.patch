@@ -1,0 +1,189 @@
+From 58285623d6eabc54a29a76bf6a01fa85a97ed57a Mon Sep 17 00:00:00 2001
+From: Jeff <jeffrey.m.hersh@gmail.com>
+Date: Thu, 8 Oct 2026 16:24:40 -0400
+Subject: [PATCH 10/14] =?UTF-8?q?Spline=20visibility=20graph:=20optional?=
+ =?UTF-8?q?=20parallel=20cone=20spanner=20(AglThreading.ConeSpannerThreads?=
+ =?UTF-8?q?,=20default=201=20=3D=20upstream)=20=E2=80=94=20top-level=20swe?=
+ =?UTF-8?q?eps=20record=20their=20edges,=20added=20in=20direction=20order?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ GraphLayout/MSAGL/Core/AglThreading.cs        | 44 +++++++++++++++++++
+ .../Routing/Spline/ConeSpanner/ConeSpanner.cs | 25 +++++++++++
+ .../Routing/Spline/ConeSpanner/LineSweeper.cs | 33 +++++++++++++-
+ NOTICE-VOIDCAT.md                             |  6 +++
+ 4 files changed, 107 insertions(+), 1 deletion(-)
+
+diff --git a/GraphLayout/MSAGL/Core/AglThreading.cs b/GraphLayout/MSAGL/Core/AglThreading.cs
+index ae0408e..c581d3e 100644
+--- a/GraphLayout/MSAGL/Core/AglThreading.cs
++++ b/GraphLayout/MSAGL/Core/AglThreading.cs
+@@ -20,5 +20,49 @@ namespace VoidCat.Agl.Core {
+             get { return rectilinearPathSearchThreads; }
+             set { rectilinearPathSearchThreads = Math.Max(1, Math.Min(MaxRectilinearPathSearchThreads, value)); }
+         }
++
++        private static int coneSpannerThreads = 1;
++
++        /// <summary>
++        /// Threads for the spline router's visibility graph: the cone spanner's sweep directions over the top-level
++        /// obstacles run in parallel, each recording its edges, which are then added in direction order — the
++        /// sequence of additions the sequential loop makes (ConeSpanner). 1 = sequential, as upstream. Clamped to 1..16.
++        /// </summary>
++        public static int ConeSpannerThreads {
++            get { return coneSpannerThreads; }
++            set { coneSpannerThreads = Math.Max(1, Math.Min(MaxRectilinearPathSearchThreads, value)); }
++        }
++
++        /// <summary>
++        /// Runs body(0..count-1) on up to <paramref name="threads"/> threads, the calling thread included, each index
++        /// once, taken in order. Returns when all are done; rethrows the exception of the lowest failing index.
++        /// The caller makes the bodies independent and combines their results in index order.
++        /// </summary>
++        internal static void ForEachIndex(int count, int threads, Action<int> body) {
++            threads = Math.Min(threads, count);
++            if (threads <= 1) {
++                for (var i = 0; i < count; i++) body(i);
++                return;
++            }
++            var next = -1;
++            var errors = new Exception[count];
++            Action work = () => {
++                while (true) {
++                    var i = System.Threading.Interlocked.Increment(ref next);
++                    if (i >= count) return;
++                    try { body(i); } catch (Exception e) { errors[i] = e; }
++                }
++            };
++            var tasks = new System.Threading.Tasks.Task[threads - 1];
++            for (var t = 0; t < tasks.Length; t++) {
++                tasks[t] = System.Threading.Tasks.Task.Factory.StartNew(work, System.Threading.CancellationToken.None,
++                    System.Threading.Tasks.TaskCreationOptions.DenyChildAttach, System.Threading.Tasks.TaskScheduler.Default);
++            }
++            work();
++            System.Threading.Tasks.Task.WaitAll(tasks);
++            foreach (var e in errors) {
++                if (e != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e).Throw();
++            }
++        }
+     }
+ }
+diff --git a/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/ConeSpanner.cs b/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/ConeSpanner.cs
+index 29b0658..1e4e811 100644
+--- a/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/ConeSpanner.cs
++++ b/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/ConeSpanner.cs
+@@ -71,6 +71,10 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
+ 
+         protected override void RunInternal() {
+             double offset =  2*Math.PI - coneAngle/2;
++            if (!Bidirectional && BorderPolyline == null && AglThreading.ConeSpannerThreads > 1) {
++                RunDirectionsInParallel(offset);
++                return;
++            }
+             if (!Bidirectional) {
+                 double angle;
+                 for (int i = 0; (angle = coneAngle*i) <= offset; i++) {
+@@ -82,6 +86,27 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
+                 HandleBideractionalCase();
+         }
+ 
++        // VoidCat fork: the loop above with the sweeps on several threads. Without a border polyline a sweep changes
++        // nothing shared (only a border sweep inserts points into the border), and it only ever adds edges to the
++        // graph without reading it; so each direction's sweep records its edges, and they are added afterwards in
++        // direction order — the same AddEdge calls, in the same order, as the loop makes.
++        void RunDirectionsInParallel(double offset) {
++            var directions = new List<Point>();
++            double angle;
++            for (int i = 0; (angle = coneAngle*i) <= offset; i++)
++                directions.Add(new Point(Math.Cos(angle), Math.Sin(angle)));
++            var recorded = new List<LineSweeper.RecordedEdge>[directions.Count];
++            AglThreading.ForEachIndex(directions.Count, AglThreading.ConeSpannerThreads, i => {
++                var edges = new List<LineSweeper.RecordedEdge>();
++                LineSweeper.SweepRecording(_obstacles, directions[i], coneAngle, Ports, edges);
++                recorded[i] = edges;
++            });
++            for (int i = 0; i < directions.Count; i++) {
++                ProgressStep();
++                LineSweeper.AddRecorded(recorded[i], _visibilityGraph);
++            }
++        }
++
+         void HandleBideractionalCase() {
+             int k = (int)(Math.PI/coneAngle);
+             for (int i = 0; i < k; i++) {
+diff --git a/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/LineSweeper.cs b/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/LineSweeper.cs
+index afd3d19..cb780ca 100644
+--- a/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/LineSweeper.cs
++++ b/GraphLayout/MSAGL/Routing/Spline/ConeSpanner/LineSweeper.cs
+@@ -72,10 +72,39 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
+         void CreatePortEdges() {
+             if (portEdgesGraph != null)
+                 foreach (var edge in portEdgesGraph.Edges) {
+-                    visibilityGraph.AddEdge(edge.SourcePoint, edge.TargetPoint, PortEdgesCreator);
++                    if (recorder != null) recorder.Add(new RecordedEdge(edge.SourcePoint, edge.TargetPoint, true));   // VoidCat fork
++                    else visibilityGraph.AddEdge(edge.SourcePoint, edge.TargetPoint, PortEdgesCreator);
+                 }
+         }
+ 
++        // VoidCat fork: a sweep running alongside the other directions (ConeSpanner, AglThreading.ConeSpannerThreads)
++        // records the edges it would add, in order, instead of adding them; ConeSpanner adds them afterwards, direction
++        // by direction, exactly as the sequential sweeps would have. Null: add directly, as upstream.
++        internal readonly struct RecordedEdge {
++            internal readonly Point Source, Target;
++            internal readonly bool IsPortEdge;
++            internal RecordedEdge(Point source, Point target, bool isPortEdge) { Source = source; Target = target; IsPortEdge = isPortEdge; }
++        }
++
++        List<RecordedEdge> recorder;
++
++        /// <summary>VoidCat fork: <see cref="Sweep"/>, recording the edges instead of adding them (see recorder).</summary>
++        internal static void SweepRecording(IEnumerable<Polyline> obstacles, Point direction, double coneAngle,
++                                            Set<Point> ports, List<RecordedEdge> recorder) {
++            var cs = new LineSweeper(obstacles, direction, direction.Rotate(-coneAngle/2),
++                                     direction.Rotate(coneAngle/2), null, ports, null) { recorder = recorder };
++            cs.Calculate();
++        }
++
++        /// <summary>VoidCat fork: adds recorded edges as the sweep would have added them.</summary>
++        internal static void AddRecorded(List<RecordedEdge> recorded, VisibilityGraph visibilityGraph) {
++            Func<VisibilityVertex, VisibilityVertex, VisibilityEdge> portEdgesCreator = (a, b) => new TollFreeVisibilityEdge(a, b);
++            foreach (var e in recorded) {
++                if (e.IsPortEdge) visibilityGraph.AddEdge(e.Source, e.Target, portEdgesCreator);
++                else visibilityGraph.AddEdge(e.Source, e.Target);
++            }
++        }
++
+         void CloseRemainingCones() {
+             if (leftConeSides.Count == 0)
+                 return;
+@@ -223,6 +252,8 @@ namespace VoidCat.Agl.Routing.Spline.ConeSpanner {
+         void AddEdgeAndRemoveCone(Cone cone, Point p) {
+             if (Ports != null && Ports.Contains(cone.Apex))
+                 CreatePortEdge(cone, p);
++            else if (recorder != null)
++                recorder.Add(new RecordedEdge(cone.Apex, p, false));   // VoidCat fork
+             else
+                 visibilityGraph.AddEdge(cone.Apex, p);
+             RemoveCone(cone);
+diff --git a/NOTICE-VOIDCAT.md b/NOTICE-VOIDCAT.md
+index 8f8a031..2376e1c 100644
+--- a/NOTICE-VOIDCAT.md
++++ b/NOTICE-VOIDCAT.md
+@@ -77,6 +77,12 @@ upstream.
+    finds a path (the calling thread searches too); searches on later pairs then give up, as their results would be
+    discarded. Still folded in pair order with the sequential bounds (item 8), so the result is the sequential one.
+    Only runs with `AglThreading.RectilinearPathSearchThreads` above 1.
++12. **Optional parallel cone spanner** (`Core/AglThreading.cs`: `ConeSpannerThreads`, default 1 = upstream, and
++   `ForEachIndex`; `Routing/Spline/ConeSpanner/ConeSpanner.cs`, `LineSweeper.cs`): the spline router's visibility
++   graph over obstacles with no border polyline (the top level — where nearly all its time goes) sweeps its cone
++   directions on several threads. Each sweep records the edges it would add instead of adding them; they are then
++   added direction by direction, so the graph receives exactly the sequential loop's AddEdge calls in its order.
++   Sweeps with a border polyline (inside a cluster) insert points into it, so they stay sequential.
+ 
+ "Microsoft" is a trademark of Microsoft Corporation. This fork is not
+ endorsed by, affiliated with, or supported by Microsoft.
+-- 
+2.43.0
+

@@ -1,0 +1,44 @@
+From cf1de53cc476d4d359a56a9abfa194aaec52129b Mon Sep 17 00:00:00 2001
+From: Jeff <jeffrey.m.hersh@gmail.com>
+Date: Thu, 8 Oct 2026 16:44:16 -0400
+Subject: [PATCH 13/14] Progress steps build their event args only when
+ something listens
+
+---
+ GraphLayout/MSAGL/Core/AlgorithmBase.cs | 5 ++++-
+ NOTICE-VOIDCAT.md                       | 3 +++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/GraphLayout/MSAGL/Core/AlgorithmBase.cs b/GraphLayout/MSAGL/Core/AlgorithmBase.cs
+index c5aadb2..0f39784 100644
+--- a/GraphLayout/MSAGL/Core/AlgorithmBase.cs
++++ b/GraphLayout/MSAGL/Core/AlgorithmBase.cs
+@@ -284,7 +284,10 @@ namespace VoidCat.Agl.Core
+                 progressRatio = 1.0;
+             }
+ 
+-            this.NotifyProgressChanged(this, new ProgressChangedEventArgs(progressRatio));
++            // VoidCat fork: only build the event args when someone listens (NotifyProgressChanged does nothing
++            // otherwise) — progress steps run hundreds of thousands of times per layout.
++            if (ProgressChanged != null)
++                this.NotifyProgressChanged(this, new ProgressChangedEventArgs(progressRatio));
+         }
+ 
+         /// <summary>
+diff --git a/NOTICE-VOIDCAT.md b/NOTICE-VOIDCAT.md
+index 32597dc..5be52b5 100644
+--- a/NOTICE-VOIDCAT.md
++++ b/NOTICE-VOIDCAT.md
+@@ -92,6 +92,9 @@ upstream.
+    updates ran `foreach` over each vertex's edge arrays through `IList`, allocating an enumerator per vertex visit,
+    once per simplex iteration. They now index the arrays — same edges, same order (out-edges, then in-edges).
+    Layered layout of the 107-event graph ≈ 25–30 % faster; 47 MB less allocated per layout.
++15. **Progress events only built when heard** (`Core/AlgorithmBase.cs`): `ProgressSteps` created a
++   `ProgressChangedEventArgs` on every step and then dropped it when nothing listened (≈ 13 MB per layout of the
++   107-event graph). It is now created only when there is a listener. Progress reporting is unchanged.
+ 
+ "Microsoft" is a trademark of Microsoft Corporation. This fork is not
+ endorsed by, affiliated with, or supported by Microsoft.
+-- 
+2.43.0
+
