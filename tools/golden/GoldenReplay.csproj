@@ -8,7 +8,7 @@
     <SignAssembly>false</SignAssembly>
     <!-- Override on the command line if your folders differ: -p:CodeCompass=... -p:UnityManaged=... -p:AglDll=... -->
     <CodeCompass Condition="'$(CodeCompass)' == ''">$(MSBuildProjectDirectory)\..\..\..\CodeCompass</CodeCompass>
-    <UnityManaged Condition="'$(UnityManaged)' == ''">C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Data\Managed</UnityManaged>
+    <UnityManaged Condition="'$(UnityManaged)' == ''">C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Managed</UnityManaged>
     <AglDll Condition="'$(AglDll)' == ''">$(MSBuildProjectDirectory)\..\..\GraphLayout\MSAGL\bin\Release\netstandard2.0\VoidCat.Agl.dll</AglDll>
   </PropertyGroup>
   <ItemGroup>

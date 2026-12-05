@@ -46,11 +46,16 @@ static class GoldenReplay {
             }
         }
         var here = AppContext.GetData("GoldenReplay.Dir") as string ?? Directory.GetCurrentDirectory();
-        if (threads != 1) SetThreads(threads);
+        // CanvasKit's layout provider sets the engine's thread counts for the machine when it first loads; load it
+        // now, so --threads (or the default of 1) is what the layouts run with.
+        System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(
+            typeof(VCGraphLayout).Assembly.GetType(PROVIDER_TYPE, throwOnError: true).TypeHandle);
+        SetThreads(threads);
 
+        Console.WriteLine($"platform: {Platform}");
         var ok = true;
-        ok &= RunSet("unity",  RequestCases(Path.Combine(here, "requests")), Path.Combine(here, "expected_unity.tsv"),  mode, repeat, dumpDir);
-        ok &= RunSet("random", RandomCases(360),                             Path.Combine(here, "expected_random.tsv"), mode, repeat, dumpDir);
+        ok &= RunSet("unity",  RequestCases(Path.Combine(here, "requests")), here, mode, repeat, dumpDir);
+        ok &= RunSet("random", RandomCases(360),                             here, mode, repeat, dumpDir);
         Console.WriteLine(mode == "write" ? "hashes written" : ok ? "ALL GOLDEN OK" : "GOLDEN FAILED");
         return ok ? 0 : 1;
     }
@@ -64,7 +69,24 @@ static class GoldenReplay {
             if (p.PropertyType == typeof(int) && p.CanWrite && p.Name.EndsWith("Threads")) p.SetValue(null, n);
     }
 
-    static bool RunSet(string set, List<Case> cases, string expectedPath, string mode, int repeat, string dumpDir) {
+    const string PROVIDER_TYPE = "VoidCat.CanvasKit.Layouts.AglLayoutProvider";
+
+    // The engine calls Math.Sin, Cos, Atan2 and Pow, which .NET takes from the operating system's math library, and
+    // Windows and Linux can differ in the last bit. A last-bit difference can move a Stress layout or a spline route,
+    // so each platform keeps its own hashes: expected_<set>.tsv is Linux's, expected_<set>.windows.tsv Windows's.
+    static string Platform =>
+        OperatingSystem.IsWindows() ? "windows" : OperatingSystem.IsMacOS() ? "macos" : "linux";
+
+    // The hash file for this platform: expected_<set>.tsv on Linux, expected_<set>.<platform>.tsv elsewhere.
+    static string ExpectedPath(string here, string set) =>
+        Path.Combine(here, Platform == "linux" ? $"expected_{set}.tsv" : $"expected_{set}.{Platform}.tsv");
+
+    static bool RunSet(string set, List<Case> cases, string here, string mode, int repeat, string dumpDir) {
+        var expectedPath = ExpectedPath(here, set);
+        if (mode == "check" && !File.Exists(expectedPath)) {
+            Console.WriteLine($"{set}: no hashes for {Platform} ({Path.GetFileName(expectedPath)}). Run write on this platform first, on an engine that passes elsewhere.");
+            return false;
+        }
         var expected = new Dictionary<string, string>(StringComparer.Ordinal);
         if (mode == "check")
             foreach (var raw in File.ReadAllLines(expectedPath)) {
