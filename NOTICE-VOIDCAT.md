@@ -95,6 +95,9 @@ upstream.
 15. **Progress events only built when heard** (`Core/AlgorithmBase.cs`): `ProgressSteps` created a
    `ProgressChangedEventArgs` on every step and then dropped it when nothing listened (≈ 13 MB per layout of the
    107-event graph). It is now created only when there is a listener. Progress reporting is unchanged.
+16. **`PixelPoint` given a namespace** (`Layout/OverlapRemovalFixedSegments/PixelPoint.cs`): the internal struct was
+   the assembly's only type outside a namespace, which the Unity Asset Store Validator reports. It is now in
+   `VoidCat.Agl.Layout.OverlapRemovalFixedSegments`, beside the two classes that use it. No code changed.
 
 "Microsoft" is a trademark of Microsoft Corporation. This fork is not
 endorsed by, affiliated with, or supported by Microsoft.
